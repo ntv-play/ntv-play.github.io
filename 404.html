@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bingo Vui · Word Bingo</title>
+<!--
+  Trang 404 của https://ntv-play.github.io (GitHub Pages không có rewrite).
+  - /j/<MÃ>: trang dự phòng của link mời khi máy CHƯA cài app (đã cài thì iOS/Android mở thẳng app nhờ
+    .well-known/apple-app-site-association và assetlinks.json). Hiện mã phòng cỡ lớn + link tải app (không có bản web).
+    Nút tải theo hệ điều hành của máy đang mở (Android → Google Play, iPhone/iPad → App Store).
+  - Đường dẫn khác: báo không tìm thấy.
+  ES5 thuần, không thư viện, không analytics. Nguồn: ntv-bingo/site/404.html (scripts/deploy-pages.sh).
+-->
+<style>
+  body { margin: 0; padding: 32px 16px; background: linear-gradient(#7cc8ff, #d9f2ff 70%); min-height: 100vh; box-sizing: border-box;
+    color: #3a2e39; font-family: 'Baloo 2', ui-rounded, 'Segoe UI', Roboto, Arial, sans-serif; text-align: center; }
+  .card { max-width: 440px; margin: 0 auto; background: #fffaf0; border: 3px solid #d8d4e6; border-radius: 28px;
+    box-shadow: 0 8px 0 #d8d4e6; padding: 24px 20px; }
+  h1 { margin: 0 0 8px; font-size: 30px; }
+  .code { font-size: 52px; font-weight: 800; letter-spacing: .18em; margin: 8px 0 16px; font-variant-numeric: tabular-nums; }
+  p { font-size: 17px; line-height: 1.4; margin: 0 0 14px; }
+  .muted { color: #6b5f6e; font-size: 15px; }
+  a.btn { display: block; margin: 0 0 12px; padding: 16px; border-radius: 20px; background: #58cc02; box-shadow: 0 6px 0 #46a302;
+    color: #fff; font-size: 22px; font-weight: 800; text-decoration: none; }
+  a.store { display: inline-block; margin: 4px 6px; color: #0f6f9e; font-weight: 700; }
+  .hide { display: none; }
+</style>
+</head>
+<body>
+  <div class="card" id="join">
+    <h1>Bingo Vui</h1>
+    <p>Mã phòng · Room code</p>
+    <div class="code" id="code">—</div>
+    <a class="btn" id="get" href="https://play.google.com/store/apps/details?id=com.ntvplay.bingo">Tải app · Get the app</a>
+    <p class="muted">Cài <b>Bingo Vui</b>, mở app, chọn <b>Vào phòng</b> và nhập mã trên.<br>Install <b>Word Bingo</b>, open it, tap <b>Join a game</b> and type the code.</p>
+    <p>
+      <a class="store" id="android" href="https://play.google.com/store/apps/details?id=com.ntvplay.bingo">Google Play</a>
+      <a class="store" id="ios" href="https://apps.apple.com/">App Store</a>
+    </p>
+  </div>
+  <div class="card hide" id="notfound">
+    <h1>404</h1>
+    <p>Không tìm thấy trang này. · Page not found.</p>
+    <p><a class="store" href="/bingo/">Bingo Vui</a></p>
+  </div>
+<script>
+(function () {
+  var ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  var m = /^\/j\/([^\/?#]+)\/?$/.exec(window.location.pathname);
+  var code = m ? decodeURIComponent(m[1]).toUpperCase().replace(/[^A-Z0-9]/g, '') : '';
+  var ok = code.length === 5;
+  for (var i = 0; ok && i < code.length; i++) if (ALPHABET.indexOf(code.charAt(i)) < 0) ok = false;
+  if (!ok) {
+    document.getElementById('join').className = 'card hide';
+    document.getElementById('notfound').className = 'card';
+    return;
+  }
+  document.getElementById('code').textContent = code;
+  // iPhone / iPad (kể cả iPadOS báo là Mac nhưng có màn cảm ứng) → App Store; còn lại → Google Play.
+  var ua = navigator.userAgent || '';
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  // Chưa có App Store ID (link còn là trang chủ App Store): ẩn nút App Store, iPhone thấy "sắp có" thay vì link chết.
+  var iosLink = document.getElementById('ios');
+  var noIos = /^https:\/\/apps\.apple\.com\/?$/.test(iosLink.href);
+  if (noIos) iosLink.style.display = 'none';
+  var get = document.getElementById('get');
+  if (ios && !noIos) get.href = iosLink.href;
+  if (ios && noIos) {
+    get.removeAttribute('href');
+    get.textContent = 'Sắp có trên App Store · Coming soon to the App Store';
+  }
+  document.title = 'Bingo Vui · ' + code;
+})();
+</script>
+</body>
+</html>

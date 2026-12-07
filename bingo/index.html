@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bingo Vui · Word Bingo</title>
+<!-- Trang giới thiệu + hỗ trợ (Support URL trên App Store, Website trên Play). Nguồn: ntv-bingo/site/bingo/index.html. -->
+<style>
+  body { margin: 0; padding: 32px 16px; background: linear-gradient(#7cc8ff, #d9f2ff 70%); min-height: 100vh; box-sizing: border-box;
+    color: #3a2e39; font-family: 'Baloo 2', ui-rounded, 'Segoe UI', Roboto, Arial, sans-serif; text-align: center; }
+  .card { max-width: 520px; margin: 0 auto; background: #fffaf0; border: 3px solid #d8d4e6; border-radius: 28px; box-shadow: 0 8px 0 #d8d4e6; padding: 24px 20px; }
+  h1 { margin: 0 0 8px; font-size: 34px; }
+  p { font-size: 17px; line-height: 1.45; }
+  a.btn { display: block; margin: 16px 0; padding: 16px; border-radius: 20px; background: #58cc02; box-shadow: 0 6px 0 #46a302; color: #fff; font-size: 22px; font-weight: 800; text-decoration: none; }
+  .muted { color: #6b5f6e; font-size: 15px; }
+  .help { text-align: left; margin-top: 20px; }
+  .help h2 { font-size: 22px; margin: 18px 0 6px; text-align: center; }
+  .help h3 { font-size: 17px; margin: 14px 0 2px; }
+  .help p { font-size: 15px; margin: 2px 0; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Bingo Vui · Word Bingo</h1>
+    <p>Bingo chữ cho lớp học, gia đình và nhóm bạn. Người lớn tạo phòng và gọi mục, mọi người vào bằng mã hoặc QR.</p>
+    <p>Word bingo for classrooms, families and friends. An adult hosts and calls the items; everyone joins with a code or QR.</p>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=com.ntvplay.bingo">Google Play</a>
+    <a class="btn" id="ios" style="background:#1cb0f6;box-shadow:0 6px 0 #1899d6" href="https://apps.apple.com/">App Store</a>
+    <p class="muted">Không cược, không tiền, không phần thưởng. · No betting, no money, no prizes.</p>
+    <div class="help" id="help">
+      <h2>Hướng dẫn · Help</h2>
+      <h3>Tạo phòng · Host a game</h3>
+      <p>Bấm <b>Tạo phòng</b>, nhập danh sách (24–120 mục) hoặc chọn chủ đề có sẵn, bấm <b>Tạo phòng</b>. Chiếu mã phòng / mã QR lên màn hình, bấm <b>Bắt đầu gọi</b> rồi <b>Gọi tiếp</b>.</p>
+      <p>Tap <b>Host a game</b>, type a list (24–120 items) or pick a topic, tap <b>Create room</b>. Show the room code / QR code, then tap <b>Start calling</b> and <b>Next item</b>.</p>
+      <h3>Vào phòng · Join a game</h3>
+      <p>Bấm <b>Vào phòng</b>, nhập mã 5 ký tự (hoặc quét QR bằng camera điện thoại), chạm các mục được gọi, đủ một hàng thì bấm <b>BINGO</b>.</p>
+      <p>Tap <b>Join a game</b>, type the 5-character code (or scan the QR with your phone camera), tap the called items and press <b>BINGO</b> when a line is complete.</p>
+      <h3>Báo cáo nội dung xấu · Report a problem</h3>
+      <p>Trong phòng, mở menu ⋮ → <b>Báo cáo</b>. Chúng tôi xử lý trong 24 giờ. Chủ phòng còn ẩn tên, mời người chơi ra và khoá phòng được.</p>
+      <p>In a room, open the ⋮ menu → <b>Report</b>. We review reports within 24 hours. Hosts can also hide names, remove players and lock the room.</p>
+      <h3>Trẻ em · Children</h3>
+      <p>Người chơi từ 13 tuổi trở xuống dùng chế độ trẻ em: tên chọn sẵn, không gõ chữ tự do, không chat. Cha mẹ / thầy cô tắt được chơi online trong Cài đặt.</p>
+      <p>Players aged 13 or younger get a child mode: preset names, no free typing, no chat. Parents and teachers can turn off online play in Settings.</p>
+      <h3>Dữ liệu · Your data</h3>
+      <p>Không cần tài khoản. Phòng và biệt danh tự xoá trong vòng 24 giờ. Chi tiết: <a href="/bingo/privacy.html">Chính sách riêng tư</a>.</p>
+      <p>No account needed. Rooms and nicknames are deleted automatically within 24 hours. Details: <a href="/bingo/privacy.html">Privacy policy</a>.</p>
+    </div>
+
+    <p class="muted"><a href="/bingo/privacy.html">Chính sách riêng tư · Privacy</a> · <a href="/bingo/terms.html">Điều khoản · Terms</a></p>
+    <p class="muted">Liên hệ · Contact: <a href="mailto:laptrinhdeom@gmail.com">laptrinhdeom@gmail.com</a></p>
+  </div>
+<script>
+  // Chưa có App Store ID (link còn là trang chủ App Store): ẩn nút, tránh link chết.
+  (function () { var a = document.getElementById('ios'); if (a && /^https:\/\/apps\.apple\.com\/?$/.test(a.href)) a.style.display = 'none'; })();
+</script>
+</body>
+</html>

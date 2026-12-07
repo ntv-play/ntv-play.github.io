@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["ZUC63KP4S4.com.ntvplay.bingo"],
+        "components": [{ "/": "/j/*", "comment": "Chỉ link mời mở app; privacy/terms và trang khác mở trình duyệt" }]
+      }
+    ]
+  }
+}

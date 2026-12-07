@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chính sách riêng tư · Bingo Vui / Privacy Policy · Word Bingo</title>
+<!-- Nguồn: ntv-bingo/site/bingo/privacy.html, đẩy bằng `npm run pages:deploy`. Đổi dữ liệu thu thập thì sửa cùng lúc:
+     PLAN.md §5, ios/App/App/PrivacyInfo.xcprivacy, form Data safety (Play) và App Privacy (Apple). -->
+<style>
+  :root { --ink:#3a2e39; --muted:#6b5f6e; --bg:#d9f2ff; --card:#fff; --line:#d8d4e6; --accent:#0f6f9e; --pick:#1cb0f6; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#f1edf7; --muted:#b9b1c4; --bg:#1b1a2b; --card:#2a2840; --line:#45405e; --accent:#6ccdfa; --pick:#1899d6; } }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 'Segoe UI', Roboto, Arial, sans-serif; }
+  main { max-width:760px; margin:24px auto; padding:8px 24px 24px; background:var(--card); border-radius:20px; }
+  @media (max-width:800px) { main { margin:0; border-radius:0; padding:8px 16px 24px; } }
+  nav { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:12px 0 4px; }
+  nav a, a { color:var(--accent); font-weight:600; }
+  .langs { display:flex; gap:6px; }
+  .langs button { font:600 15px/1 'Segoe UI', Roboto, Arial, sans-serif; color:var(--ink); background:transparent; border:2px solid var(--line); border-radius:999px; padding:7px 14px; cursor:pointer; }
+  .langs button[aria-pressed='true'] { background:var(--pick); border-color:var(--pick); color:#fff; }
+  h1 { font-size:1.6em; line-height:1.2; } h2 { font-size:1.15em; margin-top:1.6em; }
+  .meta { color:var(--muted); }
+  table { border-collapse:collapse; width:100%; font-size:15px; margin:8px 0; }
+  th, td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+  section + section { border-top:1px solid var(--line); margin-top:2.5em; }
+  .js section[hidden] { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <nav>
+    <a href="/bingo/">← Bingo Vui</a>
+    <div class="langs"><button type="button" data-lang="vi">Tiếng Việt</button><button type="button" data-lang="en">English</button></div>
+  </nav>
+
+  <section lang="vi" id="vi">
+    <h1>Chính sách riêng tư: Bingo Vui</h1>
+    <p class="meta">Cập nhật: 07/12/2026 · Nhà phát triển: NTV Play · Liên hệ: <a href="mailto:laptrinhdeom@gmail.com">laptrinhdeom@gmail.com</a></p>
+    <p>Bingo Vui là app bingo chữ cho lớp học, gia đình và nhóm bạn, có trên Android và iOS. Không cần tài khoản, không cược, không tiền, không phần thưởng.</p>
+
+    <h2>Tóm tắt</h2>
+    <ul>
+      <li>Không có tài khoản, không thu email hay số điện thoại.</li>
+      <li>Phòng chơi (biệt danh, tên phòng, danh sách mục, bảng, lượt gọi) được lưu trên máy chủ của chúng tôi và <b>tự xoá sau tối đa 24 giờ</b>.</li>
+      <li>Ở chế độ trẻ em: không thống kê, chỉ quảng cáo không cá nhân hoá, tên trong phòng là tên ngẫu nhiên (con vật + màu + số), không phải tên thật.</li>
+      <li>Chơi một mình (Solo) chạy hoàn toàn trên máy, không gửi gì lên máy chủ.</li>
+    </ul>
+
+    <h2>Dữ liệu khi chơi nhiều người</h2>
+    <table>
+      <tr><th>Dữ liệu</th><th>Để làm gì</th><th>Lưu bao lâu</th></tr>
+      <tr><td>Biệt danh bạn nhập khi vào phòng (trẻ em: tên ngẫu nhiên do app chọn)</td><td>Hiện cho chủ phòng và người thắng</td><td>Tối đa 24 giờ</td></tr>
+      <tr><td>Tên phòng, danh sách mục do chủ phòng nhập</td><td>Chạy ván chơi</td><td>Tối đa 24 giờ</td></tr>
+      <tr><td>Trạng thái ván: ô đã đánh dấu, lượt gọi, ai BINGO</td><td>Chạy ván chơi</td><td>Tối đa 24 giờ</td></tr>
+      <tr><td>Mã phiên ngẫu nhiên trên máy bạn</td><td>Vào lại đúng phòng khi rớt mạng</td><td>Trên máy, xoá khi rời phòng</td></tr>
+      <tr><td>Địa chỉ IP</td><td>Chống spam, giới hạn tần suất</td><td>Chỉ trong bộ nhớ tạm của máy chủ, không ghi ra đĩa, không ghi log</td></tr>
+    </table>
+    <p>Nội dung người dùng nhập đi qua bộ lọc từ ngữ không phù hợp và thông tin liên lạc (số điện thoại, email, đường link). Không có trò chuyện (chat), không có danh sách phòng công khai: chỉ người có mã phòng mới vào được.</p>
+    <p>Máy chủ đặt tại Singapore (Fly.io). Mỗi lần mở app, app tải một tệp cấu hình tĩnh từ <code>ntv-play.github.io</code> (GitHub Pages); yêu cầu này không gửi dữ liệu cá nhân nào. Khi mở màn Vào phòng / Chủ phòng, app hỏi máy chủ có đang mở phòng thử (dùng khi app đang được duyệt hoặc thử nghiệm) cho phiên bản app này không; yêu cầu chỉ gửi số phiên bản app. Phòng thử là một phòng dùng chung, máy chủ làm chủ phòng, chỉ mở trong thời gian app được duyệt / thử nghiệm, không dành cho trẻ em; biệt danh trong đó cũng qua bộ lọc và báo cáo được như phòng thường.</p>
+
+    <h2>Báo cáo nội dung xấu</h2>
+    <p>Khi bạn bấm Báo cáo, máy chủ lưu bản chụp nội dung liên quan (tên phòng, danh sách mục, tên người bị báo cáo, lý do; người lớn có thể thêm mô tả) để chúng tôi xem xét trong vòng 24 giờ. Bản chụp này tự xoá sau 24 giờ, kể cả khi phòng đã bị xoá. Thông báo nội bộ gửi cho chúng tôi chỉ gồm mã phòng và lý do, không gồm nội dung.</p>
+
+    <h2>Quảng cáo</h2>
+    <p>App hiển thị quảng cáo qua Google AdMob. AdMob có thể thu thập mã nhận dạng quảng cáo của thiết bị, địa chỉ IP (để ước lượng vị trí gần đúng), thông tin thiết bị và tương tác với quảng cáo, nhằm hiển thị quảng cáo, đo lường và chống gian lận. Trên iPhone/iPad, app chỉ hỏi quyền theo dõi (ATT) với người dùng không thuộc nhóm trẻ em; từ chối thì quảng cáo không cá nhân hoá. Không có quảng cáo trong lúc đang chơi. Xem cách Google sử dụng dữ liệu: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>.</p>
+
+    <h2>Thống kê</h2>
+    <p>Với người dùng không thuộc nhóm trẻ em, app dùng Google Analytics for Firebase để biết bao nhiêu người dùng app và các tính năng được dùng thế nào (tạo phòng, vào phòng, chơi một mình, có người BINGO...). Dữ liệu gồm mã cài đặt ngẫu nhiên của app (không phải mã quảng cáo), loại thiết bị, phiên bản hệ điều hành, quốc gia ước lượng từ IP và các sự kiện trên. Không gồm tên, nội dung phòng, năm sinh hay vị trí chính xác, và không dùng để cá nhân hoá quảng cáo. Không thu thập với trẻ em, và với người dưới 17 tuổi ở những nơi luật yêu cầu sự đồng ý.</p>
+
+    <h2>Trẻ em</h2>
+    <p>Lần đầu mở app, chúng tôi hỏi năm sinh (chỉ lưu trên máy). Khi Apple / Google cung cấp tín hiệu độ tuổi trên thiết bị và app hỗ trợ, app sẽ dùng thêm tín hiệu đó và chọn nhóm tuổi thấp hơn khi hai nguồn khác nhau. Người dùng được xếp nhóm trẻ em (13 tuổi trở xuống theo năm sinh), hoặc chưa cho biết tuổi, thì:</p>
+    <ul>
+      <li>không có ô nhập tên: tên trong phòng là tên ngẫu nhiên (vd "Mèo Xanh 27"), không phải thông tin cá nhân;</li>
+      <li>không thống kê; chỉ quảng cáo dành cho trẻ em, không cá nhân hoá, nội dung phù hợp mọi lứa tuổi; không có quảng cáo toàn màn hình;</li>
+      <li>nhập tên phòng / danh sách mục, mở link ra ngoài app và tắt / bật chơi nhiều người đều cần người lớn giải một phép tính;</li>
+      <li>người lớn có thể tắt "Cho phép trẻ chơi nhiều người" trong Cài đặt; khi tắt, trẻ chỉ chơi một mình.</li>
+    </ul>
+    <p>Chúng tôi không cố ý thu thập thông tin cá nhân của trẻ em.</p>
+
+    <h2>Người dùng ở châu Âu (EEA), Vương quốc Anh và Thuỵ Sĩ (GDPR)</h2>
+    <ul>
+      <li><b>Bên kiểm soát dữ liệu:</b> NTV Play, liên hệ <a href="mailto:laptrinhdeom@gmail.com">laptrinhdeom@gmail.com</a>.</li>
+      <li><b>Cơ sở pháp lý:</b> thực hiện dịch vụ bạn yêu cầu (dữ liệu phòng chơi); lợi ích chính đáng (chống spam, xử lý báo cáo); sự đồng ý của bạn qua hộp thoại đồng ý của Google (quảng cáo cá nhân hoá, thống kê). Bạn đổi lựa chọn quảng cáo bất cứ lúc nào trong Cài đặt → Tuỳ chọn quảng cáo.</li>
+      <li><b>Quyền của bạn:</b> truy cập, sửa, xoá, hạn chế, phản đối, rút lại sự đồng ý, và khiếu nại với cơ quan bảo vệ dữ liệu nơi bạn sống. Dữ liệu phòng tự xoá sau tối đa 24 giờ; muốn xoá sớm hơn hãy gửi mã phòng về email trên.</li>
+      <li><b>Chuyển dữ liệu ra ngoài EU:</b> máy chủ ở Singapore (Fly.io); Google (AdMob, Firebase) có thể xử lý dữ liệu ở Mỹ và nơi khác, theo các điều khoản hợp đồng tiêu chuẩn của họ.</li>
+      <li><b>Người dưới 16 tuổi:</b> app không hỏi sự đồng ý cho quảng cáo cá nhân hoá và thống kê ở những nơi luật yêu cầu sự đồng ý của phụ huynh.</li>
+    </ul>
+
+    <h2>Quyền của bạn và cách xoá dữ liệu</h2>
+    <p>Khi bạn rời phòng, mã phiên trên máy bị huỷ và không ai vào lại phòng bằng tên của bạn được nữa; biệt danh của bạn còn trong phòng cho tới khi phòng bị xoá. Phòng bị xoá tự động khi kết thúc hoặc hết hạn, chậm nhất sau 24 giờ. Gỡ app để xoá dữ liệu trên máy (năm sinh, cài đặt). Đặt lại mã nhận dạng quảng cáo trong cài đặt của Android / iOS. Mọi câu hỏi xin gửi về <a href="mailto:laptrinhdeom@gmail.com">laptrinhdeom@gmail.com</a>.</p>
+
+    <h2>Thay đổi</h2>
+    <p>Khi chính sách thay đổi, chúng tôi cập nhật trang này và ghi ngày cập nhật ở đầu trang. Xem thêm <a href="/bingo/terms.html">Điều khoản sử dụng</a>.</p>
+  </section>
+
+  <section lang="en" id="en">
+    <h1>Privacy Policy: Word Bingo</h1>
+    <p class="meta">Updated: December 7, 2026 · Developer: NTV Play · Contact: <a href="mailto:laptrinhdeom@gmail.com">laptrinhdeom@gmail.com</a></p>
+    <p>Word Bingo (Bingo Vui) is a word bingo app for classrooms, families and friends, available on Android and iOS. No account, no betting, no money, no prizes.</p>
+
+    <h2>Summary</h2>
+    <ul>
+      <li>No accounts; we do not collect email addresses or phone numbers.</li>
+      <li>Game rooms (nicknames, room name, item list, cards, calls) are stored on our server and <b>deleted automatically within 24 hours</b>.</li>
+      <li>In kids mode: no analytics, only non-personalized ads, and the in-room name is a random name (color + animal + number), not a real name.</li>
+      <li>Solo play runs entirely on the device and sends nothing to the server.</li>
+    </ul>
+
+    <h2>Data when playing with others</h2>
+    <table>
+      <tr><th>Data</th><th>Purpose</th><th>Retention</th></tr>
+      <tr><td>Nickname you type when joining (kids: a random name picked by the app)</td><td>Shown to the host and for winners</td><td>Up to 24 hours</td></tr>
+      <tr><td>Room name and item list typed by the host</td><td>Running the game</td><td>Up to 24 hours</td></tr>
+      <tr><td>Game state: marked cells, calls, who got BINGO</td><td>Running the game</td><td>Up to 24 hours</td></tr>
+      <tr><td>Random session token stored on your device</td><td>Rejoining the same room after a disconnect</td><td>On the device, deleted when you leave</td></tr>
+      <tr><td>IP address</td><td>Spam prevention, rate limiting</td><td>Server memory only; never written to disk or logs</td></tr>
+    </table>
+    <p>User-entered text goes through a filter for inappropriate words and contact details (phone numbers, emails, links). There is no chat and no public room list: only people with the room code can join.</p>
+    <p>The server is located in Singapore (Fly.io). Each time the app starts it downloads a static configuration file from <code>ntv-play.github.io</code> (GitHub Pages); this request sends no personal data. When you open the Join or Host screen, the app asks the server whether a demo room (used while the app is in review or testing) is open for this app version; the request only contains the app version number. The demo room is a shared room hosted by our server, open only while the app is in review or testing and not available to children; nicknames there are filtered and can be reported like in any room.</p>
+
+    <h2>Reporting bad content</h2>
+    <p>When you tap Report, the server stores a snapshot of the related content (room name, item list, reported player's name, reason; adults may add a description) so we can review it within 24 hours. The snapshot is deleted after 24 hours, even if the room no longer exists. Internal alerts sent to us contain only the room code and reason, not the content.</p>
+
+    <h2>Advertising</h2>
+    <p>The app shows ads through Google AdMob. AdMob may collect your device's advertising ID, IP address (to estimate approximate location), device information and ad interactions, to serve and measure ads and prevent fraud. On iPhone/iPad the app asks for tracking permission (ATT) only from users outside the kids group; if you decline, ads are not personalized. There are no ads during gameplay. How Google uses data: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>.</p>
+
+    <h2>Analytics</h2>
+    <p>For users outside the kids group, the app uses Google Analytics for Firebase to learn how many people use the app and how features are used (creating rooms, joining, solo play, BINGOs...). The data includes a random app instance ID (not the advertising ID), device type, OS version, country estimated from the IP address, and the events above. It does not include names, room content, birth year or precise location, and it is not used to personalize ads. It is not collected from kids, nor from users under 17 where the law requires consent.</p>
+
+    <h2>Children</h2>
+    <p>On first launch we ask for the year of birth (stored only on the device). Where Apple / Google provide age signals on the device and the app supports them, the app will also use them and pick the lower age group if the two differ. Users in the kids group (13 or younger by birth year), or whose age is unknown:</p>
+    <ul>
+      <li>have no name field: the in-room name is a random name (e.g. "Blue Cat 27"), not personal information;</li>
+      <li>get no analytics; only child-directed, non-personalized, general-audience ads; no full-screen ads;</li>
+      <li>need a grown-up to solve a math question to type a room name / item list, open links outside the app, or change the multiplayer setting;</li>
+      <li>a grown-up can turn off "Allow kids to play multiplayer" in Settings; when off, kids can only play solo.</li>
+    </ul>
+    <p>We do not knowingly collect personal information from children.</p>
+
+    <h2>Users in the EEA, UK and Switzerland (GDPR)</h2>
+    <ul>
+      <li><b>Controller:</b> NTV Play, contact <a href="mailto:laptrinhdeom@gmail.com">laptrinhdeom@gmail.com</a>.</li>
+      <li><b>Legal bases:</b> performance of the service you request (game room data); legitimate interests (spam prevention, handling reports); your consent via Google's consent dialog (personalized ads, analytics). Change your ad choices any time in Settings → Ad choices.</li>
+      <li><b>Your rights:</b> access, rectification, erasure, restriction, objection, withdrawing consent, and lodging a complaint with your data protection authority. Room data is deleted within 24 hours; to delete it sooner, email us the room code.</li>
+      <li><b>International transfers:</b> the server is in Singapore (Fly.io); Google (AdMob, Firebase) may process data in the US and elsewhere under its standard contractual clauses.</li>
+      <li><b>Under 16:</b> the app does not request consent for personalized ads or analytics where the law requires parental consent.</li>
+    </ul>
+
+    <h2>Your choices and deleting data</h2>
+    <p>When you leave a room, the session token on your device is revoked and nobody can rejoin as you; your nickname stays in that room until the room is deleted. Rooms are deleted automatically when they end or expire, at the latest after 24 hours. Uninstall the app to delete data on the device (birth year, settings). Reset your advertising ID in Android / iOS settings. Questions: <a href="mailto:laptrinhdeom@gmail.com">laptrinhdeom@gmail.com</a>.</p>
+
+    <h2>Changes</h2>
+    <p>When this policy changes we update this page and the date at the top. See also the <a href="/bingo/terms.html?lang=en">Terms of Use</a>.</p>
+  </section>
+</main>
+<script>
+(function () {
+  document.documentElement.className = 'js';
+  var q = /[?&]lang=(vi|en)/.exec(location.search);
+  var lang = q ? q[1] : ((navigator.language || 'en').toLowerCase().indexOf('vi') === 0 ? 'vi' : 'en');
+  function set(l) {
+    document.getElementById('vi').hidden = l !== 'vi';
+    document.getElementById('en').hidden = l !== 'en';
+    document.documentElement.lang = l;
+    var b = document.querySelectorAll('.langs button');
+    for (var i = 0; i < b.length; i++) b[i].setAttribute('aria-pressed', b[i].getAttribute('data-lang') === l ? 'true' : 'false');
+  }
+  var btns = document.querySelectorAll('.langs button');
+  for (var i = 0; i < btns.length; i++) btns[i].onclick = function () { set(this.getAttribute('data-lang')); };
+  set(lang);
+})();
+</script>
+</body>
+</html>
