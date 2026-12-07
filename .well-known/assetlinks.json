@@ -6,7 +6,9 @@
     "target": {
       "namespace": "android_app",
       "package_name": "com.ntvplay.bingo",
-      "sha256_cert_fingerprints": []
+      "sha256_cert_fingerprints": [
+        "43:6D:BC:F4:3F:84:B1:88:58:BD:D5:12:AD:5B:86:A3:34:D2:FB:C9:E9:C4:A4:FA:E4:AD:1E:25:DE:CE:6A:2D"
+      ]
     }
   }
 ]
