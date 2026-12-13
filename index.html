@@ -2,18 +2,388 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>NTV Play</title>
-    <!-- Trang gốc của NTV Play. Hiện chỉ có một game nên chuyển thẳng sang trang game. Có thêm game thì đổi thành trang danh sách. -->
-    <meta http-equiv="refresh" content="0; url=/dont-trust-this-level-game/" />
-    <link rel="canonical" href="https://ntv-play.github.io/dont-trust-this-level-game/" />
-    <link rel="icon" type="image/svg+xml" href="/dont-trust-this-level-game/img/logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Trang chủ NTV Play: danh sách app. Thêm app mới: thêm một mục vào mảng APPS ở cuối trang (xem README.md).
+         Mỗi app có trang chi tiết riêng (href). Phong cách "Kẹo Hoạt Hình" chung của các game NTV. -->
+    <title>NTV Play · Cheerful little games and apps</title>
+    <meta name="description" content="NTV Play makes cheerful little games and apps for families, classrooms and friends. Free on Android and iOS." />
+    <meta name="theme-color" content="#7cc8ff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="NTV Play" />
+    <meta property="og:description" content="Cheerful little games and apps for families, classrooms and friends." />
+    <meta property="og:image" content="https://ntv-play.github.io/img/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/img/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;display=swap&amp;subset=vietnamese" rel="stylesheet" />
     <style>
-      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #d9f2ff; color: #3a2e39; font: 600 18px/1.5 'Segoe UI', Roboto, Arial, sans-serif; }
-      a { color: #0f6f9e; }
+      :root {
+        --ink: #3a2e39;
+        --ink-soft: #6b5f6e;
+        --shade: rgba(30, 26, 43, 0.2);
+        --green: #58cc02; --green-lip: #46a302; --green-ink: #2f7a00;
+        --blue: #1cb0f6; --blue-lip: #1899d6; --blue-ink: #0f6f9e;
+        --orange: #ff9600; --orange-lip: #e08600; --orange-ink: #a85f00;
+        --yellow: #ffc800; --yellow-lip: #c98f00;
+        --pink: #ff6fb1; --pink-lip: #e0559a;
+        --card: #ffffff; --card-lip: #d8d4e6;
+        --panel: #fffaf0;
+        --locked: #e5e2ee; --locked-lip: #c9c4d9; --locked-text: #a9a3b8;
+        --sky-top: #7cc8ff; --sky-bottom: #d9f2ff;
+        --grass: #6fbf58; --grass-dark: #4fa33c;
+        --font: 'Baloo 2', ui-rounded, 'Segoe UI', Roboto, Arial, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body { margin: 0; background: var(--grass-dark); color: var(--ink); font: 700 18px/1.5 var(--font); overflow-x: hidden; }
+      a { color: inherit; }
+      img { max-width: 100%; display: block; }
+
+      .title-text {
+        color: #fff; font-weight: 800;
+        -webkit-text-stroke: calc(1em / 6.5) var(--ink); paint-order: stroke fill;
+        text-shadow: 0 calc(1em / 12) 0 var(--ink); letter-spacing: 0.01em;
+      }
+
+      .btn {
+        --c: var(--green); --c-lip: var(--green-lip); --c-ink: var(--green-ink); --lip: 6px;
+        position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+        min-height: 56px; padding: 8px 22px 4px; border: 0; border-radius: 20px;
+        background: var(--c); color: #fff; font: 800 21px/1.1 var(--font); text-decoration: none;
+        -webkit-text-stroke: 4px var(--c-ink); paint-order: stroke fill;
+        box-shadow: 0 var(--lip) 0 var(--c-lip), 0 calc(var(--lip) + 6px) 14px var(--shade);
+        cursor: pointer; user-select: none; transition: transform 80ms ease-out, box-shadow 80ms ease-out;
+        touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+      }
+      .btn::before {
+        content: ''; position: absolute; inset: 6px 8px auto; height: 30%;
+        border-radius: 14px; background: rgba(255, 255, 255, 0.2); pointer-events: none;
+      }
+      .btn:active { transform: translateY(calc(var(--lip) - 2px)); box-shadow: 0 2px 0 var(--c-lip), 0 4px 8px var(--shade); }
+      .btn:focus-visible { outline: 4px solid var(--yellow); outline-offset: 5px; }
+      .btn svg { flex: none; width: 1.05em; height: 1.05em; }
+      .btn--blue { --c: var(--blue); --c-lip: var(--blue-lip); --c-ink: var(--blue-ink); }
+      .btn--white { --c: var(--card); --c-lip: var(--card-lip); color: var(--ink); -webkit-text-stroke: 0; border: 3px solid var(--card-lip); }
+      .btn--white::before { display: none; }
+      .btn--icon { width: 56px; padding: 0; }
+      .btn--small { min-height: 52px; font-size: 19px; padding: 6px 16px 2px; }
+
+      /* ---------- Phần đầu ---------- */
+      .hero {
+        position: relative; overflow: hidden;
+        background: linear-gradient(var(--sky-top), var(--sky-bottom) 85%);
+        padding: max(16px, env(safe-area-inset-top)) 16px 150px;
+      }
+      .topbar { position: relative; z-index: 3; display: flex; justify-content: flex-end; max-width: 1160px; margin: 0 auto; }
+      .sun {
+        position: absolute; right: 9%; top: 70px; width: 120px; height: 120px; border-radius: 50%; background: #fff1a8;
+        box-shadow: 0 0 0 26px rgba(255, 241, 168, 0.35), 0 0 0 54px rgba(255, 241, 168, 0.18);
+      }
+      .cloud { position: absolute; width: 220px; left: 0; animation: drift linear infinite; pointer-events: none; }
+      @keyframes drift { from { transform: translateX(-260px); } to { transform: translateX(calc(100vw + 40px)); } }
+      .star { position: absolute; width: 46px; animation: twinkle 1.4s ease-in-out infinite alternate; }
+      @keyframes twinkle { to { scale: 1.15; rotate: 12deg; } }
+
+      .hero-copy { position: relative; z-index: 2; max-width: 860px; margin: 4px auto 0; text-align: center; }
+      .mark { width: clamp(120px, 18vw, 170px); margin: 0 auto; animation: bob 1.3s ease-in-out infinite alternate; }
+      @keyframes bob { to { transform: translateY(-8px); } }
+      .hero h1 { margin: 6px 0 0; font-size: clamp(56px, 11vw, 120px); line-height: 1; }
+      .subtitle {
+        margin: 16px 0 0; font-size: clamp(22px, 3vw, 32px); font-weight: 800; color: #fff;
+        -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; letter-spacing: 0.03em;
+      }
+      .pitch { max-width: 620px; margin: 18px auto 0; padding: 12px 22px; border-radius: 22px; background: rgba(255, 255, 255, 0.88); font-size: 19px; }
+      .hills { position: absolute; left: 0; bottom: 0; width: 100%; height: 190px; }
+
+      /* ---------- Danh sách app ---------- */
+      .lawn {
+        position: relative; padding: 10px 16px 0;
+        background:
+          radial-gradient(rgba(255, 255, 255, 0.16) 2.5px, transparent 3px) 0 0 / 44px 36px,
+          radial-gradient(rgba(58, 46, 57, 0.1) 2px, transparent 2.5px) 22px 18px / 60px 48px,
+          linear-gradient(var(--grass), var(--grass-dark));
+      }
+      .wrap { max-width: 1160px; margin: 0 auto; }
+      h2 { margin: 0 0 34px; text-align: center; font-size: clamp(36px, 5vw, 54px); line-height: 1.1; }
+      .apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 34px 28px; }
+
+      .app {
+        --a: var(--green); --a-lip: var(--green-lip);
+        position: relative; display: flex; flex-direction: column; overflow: hidden;
+        border-radius: 30px; background: var(--panel);
+        box-shadow: 0 10px 0 var(--card-lip), 4px 20px 0 var(--shade);
+        transition: transform 0.15s;
+      }
+      .app:hover { transform: translateY(-4px) rotate(-0.4deg); }
+      .app-top {
+        position: relative; display: flex; align-items: center; gap: 16px; padding: 22px 22px 18px;
+        background: var(--a); box-shadow: inset 0 -8px 0 var(--a-lip);
+      }
+      .app-top::before {
+        content: ''; position: absolute; left: 14px; right: 14px; top: 8px; height: 26%;
+        border-radius: 999px; background: rgba(255, 255, 255, 0.2);
+      }
+      .app-icon {
+        position: relative; flex: none; width: 92px; height: 92px; overflow: hidden;
+        border: 4px solid var(--ink); border-radius: 26px; background: #fff;
+        box-shadow: 0 6px 0 rgba(58, 46, 57, 0.45);
+      }
+      .app-icon img { width: 100%; height: 100%; object-fit: cover; }
+      .app-icon.svg img { padding: 8px; object-fit: contain; background: linear-gradient(var(--sky-top), var(--sky-bottom)); }
+      .app-name { position: relative; margin: 0; font-size: 30px; line-height: 1.08; }
+      .app-body { display: flex; flex-direction: column; gap: 14px; flex: 1; padding: 20px 22px 24px; }
+      .app-tagline { margin: 0; font-size: 21px; font-weight: 800; line-height: 1.25; }
+      .app-text { margin: 0; color: var(--ink-soft); font-size: 17px; font-weight: 600; }
+      .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+      .tags li { padding: 2px 12px 0; border: 3px solid var(--card-lip); border-radius: 999px; background: var(--card); font-size: 15px; font-weight: 800; }
+      .app-actions { display: flex; gap: 12px; margin-top: auto; padding-top: 6px; }
+      .app-actions .btn:first-child { flex: 1; white-space: nowrap; padding-left: 14px; padding-right: 14px; }
+
+      .app--soon { background: rgba(255, 250, 240, 0.55); box-shadow: none; border: 4px dashed rgba(255, 255, 255, 0.85); justify-content: center; align-items: center; text-align: center; padding: 34px 24px; min-height: 300px; }
+      .app--soon:hover { transform: none; }
+      .soon-ball {
+        display: grid; place-items: center; width: 96px; height: 96px; margin-bottom: 12px; border-radius: 50%;
+        background: var(--locked); border: 4px solid var(--ink); box-shadow: inset 0 -8px 0 var(--locked-lip);
+        font-size: 46px; font-weight: 800; color: var(--ink); animation: bob 1.1s ease-in-out infinite alternate;
+      }
+      .app--soon h3 { margin: 0 0 4px; font-size: 26px; }
+      .app--soon p { margin: 0; color: var(--ink); font-weight: 600; max-width: 300px; }
+
+      footer { margin-top: 90px; padding: 0 0 max(28px, env(safe-area-inset-bottom)); text-align: center; }
+      .foot-pill {
+        display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 18px;
+        padding: 10px 26px 8px; border: 3px solid var(--card-lip); border-radius: 28px;
+        background: var(--card); box-shadow: 2px 6px 0 var(--shade); font-size: 17px; font-weight: 700;
+      }
+      .foot-pill a { color: var(--blue-ink); }
+
+      @media (max-width: 720px) {
+        body { font-size: 17px; }
+        .sun { width: 80px; height: 80px; top: 80px; right: 4%; }
+        .subtitle { -webkit-text-stroke-width: 4px; line-height: 1.35; }
+        .hero { padding-bottom: 120px; }
+        .hills { height: 130px; }
+        .app-icon { width: 78px; height: 78px; border-radius: 22px; }
+        .app-name { font-size: 26px; }
+        .star + .star { display: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation: none !important; transition: none !important; }
+      }
     </style>
   </head>
   <body>
-    <p><a href="/dont-trust-this-level-game/">Don't Trust This Level · Đừng Tin Màn Này</a></p>
+    <div class="hero">
+      <div class="sun" aria-hidden="true"></div>
+      <svg class="cloud" style="top: 110px; animation-duration: 70s; animation-delay: -12s" viewBox="0 0 220 90" aria-hidden="true"><path fill="#fff" d="M40 80h140a34 34 0 0 0 0-68 46 46 0 0 0-86-4 34 34 0 0 0-54 26A24 24 0 0 0 40 80z" /></svg>
+      <svg class="cloud" style="top: 250px; width: 160px; animation-duration: 95s; animation-delay: -60s" viewBox="0 0 220 90" aria-hidden="true"><path fill="#fff" d="M40 80h140a34 34 0 0 0 0-68 46 46 0 0 0-86-4 34 34 0 0 0-54 26A24 24 0 0 0 40 80z" /></svg>
+      <svg class="cloud" style="top: 30px; width: 180px; animation-duration: 85s; animation-delay: -38s" viewBox="0 0 220 90" aria-hidden="true"><path fill="#fff" d="M40 80h140a34 34 0 0 0 0-68 46 46 0 0 0-86-4 34 34 0 0 0-54 26A24 24 0 0 0 40 80z" /></svg>
+      <svg class="star" style="left: 12%; top: 190px" viewBox="-30 -30 60 60" aria-hidden="true"><path d="M0 -26 L7.6 -8.2 L26 -8 L11.6 4.2 L16.2 23 L0 12.6 L-16.2 23 L-11.6 4.2 L-26 -8 L-7.6 -8.2Z" fill="#ffc800" stroke="#3a2e39" stroke-width="5" stroke-linejoin="round" /></svg>
+      <svg class="star" style="right: 18%; top: 330px; width: 34px; animation-delay: -0.7s" viewBox="-30 -30 60 60" aria-hidden="true"><path d="M0 -26 L7.6 -8.2 L26 -8 L11.6 4.2 L16.2 23 L0 12.6 L-16.2 23 L-11.6 4.2 L-26 -8 L-7.6 -8.2Z" fill="#ffc800" stroke="#3a2e39" stroke-width="5" stroke-linejoin="round" /></svg>
+
+      <header class="topbar">
+        <button class="btn btn--blue btn--small" id="lang" type="button" aria-label="Tiếng Việt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4.3" ry="9" /><path d="M3 12h18" /></svg>
+          <span id="lang-label">VI</span>
+        </button>
+      </header>
+
+      <main class="hero-copy">
+        <img class="mark" src="/img/logo.svg" alt="" width="170" height="170" />
+        <h1 class="title-text">NTV PLAY</h1>
+        <p class="subtitle" data-i18n="subtitle">Small games, big laughs</p>
+        <p class="pitch" data-i18n="pitch">Cheerful little games and apps for families, classrooms and friends. Free on Android and iOS, no account needed.</p>
+      </main>
+
+      <svg class="hills" viewBox="0 0 1440 190" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#b6e3a3" d="M0 80 Q240 10 520 70 T1000 60 T1440 50 V190 H0Z" />
+        <path fill="#8fd17a" d="M0 130 Q330 70 680 120 T1440 105 V190 H0Z" />
+        <path fill="#6fbf58" d="M0 168 Q420 138 780 166 T1440 156 V190 H0Z" />
+      </svg>
+    </div>
+
+    <div class="lawn">
+      <div class="wrap">
+        <section id="apps">
+          <h2 class="title-text" data-i18n="appsTitle">Our apps</h2>
+          <!-- Thẻ app được dựng từ mảng APPS. Không có JavaScript thì vẫn còn danh sách link này (cho máy tìm kiếm). -->
+          <div class="apps" id="app-list">
+            <a href="/bingo/">Word Bingo: Class &amp; Family</a>
+            <a href="/dont-trust-this-level-game/">Don't Trust This Level</a>
+          </div>
+        </section>
+
+        <footer>
+          <div class="foot-pill">
+            <span>© 2026 NTV Play</span>
+            <a href="" id="contact" hidden data-i18n="contact">Contact</a>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script>
+      // ===== Danh sách app. Thêm app mới: thêm một mục vào đây (app mới nhất để đầu). =====
+      // href: trang chi tiết của app (mỗi app một trang riêng). icon: ảnh vuông trong /img/apps/.
+      // color: màu dải đầu thẻ (green, blue, orange, pink, yellow). stores: để trống ('') thì không hiện nút đó.
+      const APPS = [
+        {
+          id: 'bingo',
+          href: '/bingo/',
+          icon: '/img/apps/bingo.png',
+          color: 'pink',
+          name: { en: 'Word Bingo', vi: 'Bingo Vui' },
+          tagline: { en: 'Host on one phone, everyone joins by QR', vi: 'Cả lớp cùng chơi, quét QR vào' },
+          text: {
+            en: 'Turn any word list into a bingo game for your class, your family or a group of friends.',
+            vi: 'Biến bất kỳ danh sách từ nào thành một ván bingo cho lớp học, gia đình hay nhóm bạn.',
+          },
+          tags: { en: ['Classroom', 'Family', 'Multiplayer'], vi: ['Lớp học', 'Gia đình', 'Nhiều người chơi'] },
+          stores: {
+            play: 'https://play.google.com/store/apps/details?id=com.ntvplay.bingo',
+            appstore: 'https://apps.apple.com/app/id6844594731',
+          },
+        },
+        {
+          id: 'dont-trust-this-level',
+          href: '/dont-trust-this-level-game/',
+          icon: '/img/apps/dont-trust-this-level.svg',
+          color: 'orange',
+          name: { en: "Don't Trust This Level", vi: 'Đừng Tin Màn Này' },
+          tagline: { en: 'Every level lies. Just a little.', vi: 'Màn nào cũng nói dối. Một chút thôi.' },
+          text: {
+            en: 'A 100-level troll platformer. Every level looks easy, and every level hides a trap.',
+            vi: 'Platformer troll 100 màn. Màn nào trông cũng dễ, và màn nào cũng giấu bẫy.',
+          },
+          tags: { en: ['Platformer', '100 levels', 'Funny'], vi: ['Đi cảnh', '100 màn', 'Hài hước'] },
+          stores: {
+            play: 'https://play.google.com/store/apps/details?id=com.ntvplay.donttrustthislevel',
+            appstore: 'https://apps.apple.com/app/id6831401548',
+          },
+        },
+      ];
+
+      const CONFIG = { email: 'laptrinhdeom@gmail.com' };
+
+      const T = {
+        en: {
+          pageTitle: 'NTV Play · Cheerful little games and apps',
+          description: 'NTV Play makes cheerful little games and apps for families, classrooms and friends. Free on Android and iOS.',
+          subtitle: 'Small games, big laughs',
+          pitch: 'Cheerful little games and apps for families, classrooms and friends. Free on Android and iOS, no account needed.',
+          appsTitle: 'Our apps',
+          details: 'See more',
+          play: 'Google Play',
+          appstore: 'App Store',
+          soonTitle: 'More on the way',
+          soonText: 'We are building the next one. Check back soon!',
+          contact: 'Contact',
+          otherLang: 'Tiếng Việt',
+        },
+        vi: {
+          pageTitle: 'NTV Play · Game và app nhỏ, vui cho cả nhà',
+          description: 'NTV Play làm game và app nhỏ, vui cho gia đình, lớp học và nhóm bạn. Miễn phí trên Android và iOS.',
+          subtitle: 'Game nhỏ, niềm vui to',
+          pitch: 'Game và app nhỏ, vui cho gia đình, lớp học và nhóm bạn. Miễn phí trên Android và iOS, không cần tài khoản.',
+          appsTitle: 'App của chúng tôi',
+          details: 'Xem chi tiết',
+          play: 'Google Play',
+          appstore: 'App Store',
+          soonTitle: 'Sắp có thêm',
+          soonText: 'App tiếp theo đang được làm. Quay lại sớm nhé!',
+          contact: 'Liên hệ',
+          otherLang: 'English',
+        },
+      };
+
+      const COLORS = {
+        green: ['#58cc02', '#46a302'],
+        blue: ['#1cb0f6', '#1899d6'],
+        orange: ['#ff9600', '#e08600'],
+        pink: ['#ff6fb1', '#e0559a'],
+        yellow: ['#ffc800', '#c98f00'],
+      };
+      const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg>';
+      const ICON_APPLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>';
+      const ICON_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>';
+
+      const el = (tag, props = {}, ...kids) => {
+        const e = Object.assign(document.createElement(tag), props);
+        e.append(...kids);
+        return e;
+      };
+
+      const storage = {
+        get() { try { return localStorage.getItem('ntv.lang'); } catch { return null; } },
+        set(v) { try { localStorage.setItem('ntv.lang', v); } catch {} },
+      };
+      const pick = (v) => (v === 'vi' || v === 'en' ? v : null);
+      const browserLang = (navigator.languages || [navigator.language]).some((l) => /^vi\b/i.test(l || '')) ? 'vi' : 'en';
+      let lang = pick(new URLSearchParams(location.search).get('lang')) || pick(storage.get()) || browserLang;
+
+      function appCard(app, t) {
+        const [c, lip] = COLORS[app.color] || COLORS.green;
+        // Trang chi tiết dùng chung khoá ntv.lang trong localStorage; thêm ?lang để chắc chắn mở đúng ngôn ngữ.
+        const href = `${app.href}?lang=${lang}`;
+        const card = el('article', { className: 'app' });
+        card.style.setProperty('--a', c);
+        card.style.setProperty('--a-lip', lip);
+        const icon = el('a', { className: `app-icon${app.icon.endsWith('.svg') ? ' svg' : ''}`, href, tabIndex: -1 },
+          el('img', { src: app.icon, alt: '', width: 92, height: 92, loading: 'lazy' }));
+        icon.setAttribute('aria-hidden', 'true');
+        const name = el('h3', { className: 'app-name title-text' }, app.name[lang]);
+        const actions = el('div', { className: 'app-actions' });
+        const more = el('a', { className: 'btn', href });
+        more.innerHTML = `<span>${t.details}</span>${ICON_ARROW}`;
+        actions.append(more);
+        for (const [key, svg] of [['play', ICON_PLAY], ['appstore', ICON_APPLE]]) {
+          if (!app.stores[key]) continue;
+          const a = el('a', { className: 'btn btn--icon btn--white', href: app.stores[key], target: '_blank', rel: 'noopener' });
+          a.innerHTML = svg;
+          a.setAttribute('aria-label', `${app.name[lang]}: ${t[key]}`);
+          actions.append(a);
+        }
+        card.append(
+          el('div', { className: 'app-top' }, icon, name),
+          el('div', { className: 'app-body' },
+            el('p', { className: 'app-tagline' }, app.tagline[lang]),
+            el('p', { className: 'app-text' }, app.text[lang]),
+            el('ul', { className: 'tags' }, ...app.tags[lang].map((x) => el('li', {}, x))),
+            actions,
+          ),
+        );
+        return card;
+      }
+
+      function apply(next) {
+        lang = next;
+        const t = T[lang];
+        document.documentElement.lang = lang;
+        document.title = t.pageTitle;
+        document.querySelector('meta[name="description"]').content = t.description;
+        for (const e of document.querySelectorAll('[data-i18n]')) e.textContent = t[e.dataset.i18n];
+        const ball = el('div', { className: 'soon-ball' }, '?');
+        ball.setAttribute('aria-hidden', 'true');
+        const soon = el('div', { className: 'app app--soon' }, ball,
+          el('h3', { className: 'title-text' }, t.soonTitle),
+          el('p', {}, t.soonText));
+        document.getElementById('app-list').replaceChildren(...APPS.map((a) => appCard(a, t)), soon);
+        document.getElementById('lang-label').textContent = lang === 'vi' ? 'EN' : 'VI';
+        document.getElementById('lang').setAttribute('aria-label', t.otherLang);
+      }
+
+      if (CONFIG.email) {
+        const c = document.getElementById('contact');
+        c.href = `mailto:${CONFIG.email}`;
+        c.hidden = false;
+      }
+      document.getElementById('lang').addEventListener('click', () => {
+        const next = lang === 'vi' ? 'en' : 'vi';
+        storage.set(next);
+        apply(next);
+      });
+      apply(lang);
+    </script>
   </body>
 </html>
