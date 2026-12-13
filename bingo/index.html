@@ -1,57 +1,1019 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bingo Vui · Word Bingo</title>
-<!-- Trang giới thiệu + hỗ trợ (Support URL trên App Store, Website trên Play). Nguồn: ntv-bingo/site/bingo/index.html. -->
-<style>
-  body { margin: 0; padding: 32px 16px; background: linear-gradient(#7cc8ff, #d9f2ff 70%); min-height: 100vh; box-sizing: border-box;
-    color: #3a2e39; font-family: 'Baloo 2', ui-rounded, 'Segoe UI', Roboto, Arial, sans-serif; text-align: center; }
-  .card { max-width: 520px; margin: 0 auto; background: #fffaf0; border: 3px solid #d8d4e6; border-radius: 28px; box-shadow: 0 8px 0 #d8d4e6; padding: 24px 20px; }
-  h1 { margin: 0 0 8px; font-size: 34px; }
-  p { font-size: 17px; line-height: 1.45; }
-  a.btn { display: block; margin: 16px 0; padding: 16px; border-radius: 20px; background: #58cc02; box-shadow: 0 6px 0 #46a302; color: #fff; font-size: 22px; font-weight: 800; text-decoration: none; }
-  .muted { color: #6b5f6e; font-size: 15px; }
-  .help { text-align: left; margin-top: 20px; }
-  .help h2 { font-size: 22px; margin: 18px 0 6px; text-align: center; }
-  .help h3 { font-size: 17px; margin: 14px 0 2px; }
-  .help p { font-size: 15px; margin: 2px 0; }
-</style>
-</head>
-<body>
-  <div class="card">
-    <h1>Bingo Vui · Word Bingo</h1>
-    <p>Bingo chữ cho lớp học, gia đình và nhóm bạn. Người lớn tạo phòng và gọi mục, mọi người vào bằng mã hoặc QR.</p>
-    <p>Word bingo for classrooms, families and friends. An adult hosts and calls the items; everyone joins with a code or QR.</p>
-    <a class="btn" href="https://play.google.com/store/apps/details?id=com.ntvplay.bingo">Google Play</a>
-    <a class="btn" id="ios" style="background:#1cb0f6;box-shadow:0 6px 0 #1899d6" href="https://apps.apple.com/app/id6844594731">App Store</a>
-    <p class="muted">Không cược, không tiền, không phần thưởng. · No betting, no money, no prizes.</p>
-    <div class="help" id="help">
-      <h2>Hướng dẫn · Help</h2>
-      <h3>Tạo phòng · Host a game</h3>
-      <p>Bấm <b>Tạo phòng</b>, nhập danh sách (24–120 mục) hoặc chọn chủ đề có sẵn, bấm <b>Tạo phòng</b>. Chiếu mã phòng / mã QR lên màn hình, bấm <b>Bắt đầu gọi</b> rồi <b>Gọi tiếp</b>.</p>
-      <p>Tap <b>Host a game</b>, type a list (24–120 items) or pick a topic, tap <b>Create room</b>. Show the room code / QR code, then tap <b>Start calling</b> and <b>Next item</b>.</p>
-      <h3>Vào phòng · Join a game</h3>
-      <p>Bấm <b>Vào phòng</b>, nhập mã 5 ký tự (hoặc quét QR bằng camera điện thoại), chạm các mục được gọi, đủ một hàng thì bấm <b>BINGO</b>.</p>
-      <p>Tap <b>Join a game</b>, type the 5-character code (or scan the QR with your phone camera), tap the called items and press <b>BINGO</b> when a line is complete.</p>
-      <h3>Báo cáo nội dung xấu · Report a problem</h3>
-      <p>Trong phòng, mở menu ⋮ → <b>Báo cáo</b>. Chúng tôi xử lý trong 24 giờ. Chủ phòng còn ẩn tên, mời người chơi ra và khoá phòng được.</p>
-      <p>In a room, open the ⋮ menu → <b>Report</b>. We review reports within 24 hours. Hosts can also hide names, remove players and lock the room.</p>
-      <h3>Trẻ em · Children</h3>
-      <p>Người chơi từ 13 tuổi trở xuống dùng chế độ trẻ em: tên chọn sẵn, không gõ chữ tự do, không chat. Cha mẹ / thầy cô tắt được chơi online trong Cài đặt.</p>
-      <p>Players aged 13 or younger get a child mode: preset names, no free typing, no chat. Parents and teachers can turn off online play in Settings.</p>
-      <h3>Dữ liệu · Your data</h3>
-      <p>Không cần tài khoản. Phòng và biệt danh tự xoá trong vòng 24 giờ. Chi tiết: <a href="/bingo/privacy.html">Chính sách riêng tư</a>.</p>
-      <p>No account needed. Rooms and nicknames are deleted automatically within 24 hours. Details: <a href="/bingo/privacy.html">Privacy policy</a>.</p>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Trang giới thiệu + hỗ trợ (Support URL trên App Store, Website trên Play). Nguồn: ntv-bingo/site/bingo/index.html.
+         Phong cách "Kẹo Hoạt Hình" theo STYLE-GUIDE.md của Bingo. Chữ trong HTML là tiếng Anh (cho máy tìm kiếm);
+         bản tiếng Việt nằm trong object T ở cuối trang. -->
+    <title>Word Bingo: Class &amp; Family · NTV Play</title>
+    <meta name="description" content="Word bingo for classrooms, families and friends. One person hosts, everyone joins with a code or QR. No betting, no money, no account. Free on Android and iOS." />
+    <meta name="theme-color" content="#7cc8ff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Word Bingo: Class &amp; Family" />
+    <meta property="og:description" content="Turn any word list into a bingo game. Host on one phone, everyone joins by QR." />
+    <meta property="og:image" content="https://ntv-play.github.io/bingo/img/og-en.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="/bingo/img/icon.png" />
+    <link rel="apple-touch-icon" href="/bingo/img/icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;display=swap&amp;subset=vietnamese" rel="stylesheet" />
+    <style>
+      /* Màu theo STYLE-GUIDE.md §2 của Bingo. */
+      :root {
+        --ink: #3a2e39;
+        --ink-soft: #6b5f6e;
+        --shade: rgba(30, 26, 43, 0.2);
+        --green: #58cc02; --green-lip: #46a302; --green-ink: #2f7a00;
+        --blue: #1cb0f6; --blue-lip: #1899d6; --blue-ink: #0f6f9e;
+        --orange: #ff9600; --orange-lip: #e08600; --orange-ink: #a85f00;
+        --red: #ff4b4b; --red-lip: #e03b3b; --red-ink: #b3261e;
+        --yellow: #ffc800; --yellow-lip: #c98f00; --yellow-ink: #8a6200;
+        --pink: #ff6fb1; --pink-lip: #e0559a; --pink-ink: #a8306a;
+        --card: #ffffff; --card-lip: #d8d4e6;
+        --panel: #fffaf0;
+        --locked: #e5e2ee; --locked-lip: #c9c4d9; --locked-text: #a9a3b8;
+        --sky-top: #7cc8ff; --sky-bottom: #d9f2ff;
+        --hill-far: #b6e3a3; --hill-near: #8fd17a; --grass: #6fbf58; --grass-dark: #4fa33c;
+        --sun: #fff1a8;
+        --font: 'Baloo 2', ui-rounded, 'Segoe UI', Roboto, Arial, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+      body { margin: 0; background: var(--grass); color: var(--ink); font: 700 18px/1.5 var(--font); overflow-x: hidden; }
+      a { color: inherit; }
+      img { max-width: 100%; display: block; }
+
+      /* Tiêu đề: chữ trắng, viền mực 1/6,5 cỡ chữ, bóng đổ cứng 1/12 (STYLE-GUIDE §3). */
+      .title-text {
+        color: #fff;
+        font-weight: 800;
+        -webkit-text-stroke: calc(1em / 6.5) var(--ink);
+        paint-order: stroke fill;
+        text-shadow: 0 calc(1em / 12) 0 var(--ink);
+        letter-spacing: 0.01em;
+      }
+
+      /* Nút "viên kẹo" (STYLE-GUIDE §4.1). */
+      .btn {
+        --c: var(--green); --c-lip: var(--green-lip); --c-ink: var(--green-ink); --lip: 8px;
+        position: relative;
+        display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+        min-height: 68px; padding: 10px 28px 6px;
+        border: 0; border-radius: 22px;
+        background: var(--c); color: #fff;
+        font: 800 24px/1.1 var(--font);
+        text-decoration: none;
+        -webkit-text-stroke: 5px var(--c-ink); paint-order: stroke fill;
+        box-shadow: 0 var(--lip) 0 var(--c-lip), 0 calc(var(--lip) + 6px) 14px var(--shade);
+        cursor: pointer; user-select: none;
+        transition: transform 80ms ease-out, box-shadow 80ms ease-out;
+        touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+      }
+      .btn::before {
+        content: ''; position: absolute; inset: 6px 8px auto; height: 30%;
+        border-radius: 16px; background: rgba(255, 255, 255, 0.2); pointer-events: none;
+      }
+      .btn:active:not([aria-disabled='true']):not(:disabled) {
+        transform: translateY(calc(var(--lip) - 2px));
+        box-shadow: 0 2px 0 var(--c-lip), 0 4px 8px var(--shade);
+      }
+      .btn:focus-visible { outline: 4px solid var(--yellow); outline-offset: 6px; }
+      .btn svg { flex: none; width: 1.05em; height: 1.05em; }
+      .btn--blue { --c: var(--blue); --c-lip: var(--blue-lip); --c-ink: var(--blue-ink); }
+      .btn--orange { --c: var(--orange); --c-lip: var(--orange-lip); --c-ink: var(--orange-ink); }
+      .btn--yellow { --c: var(--yellow); --c-lip: var(--yellow-lip); --c-ink: var(--yellow-ink); }
+      .btn--white { --c: var(--card); --c-lip: var(--card-lip); color: var(--ink); -webkit-text-stroke: 0; border: 3px solid var(--card-lip); }
+      .btn--white::before { display: none; }
+      .btn--locked, .btn:disabled {
+        --c: var(--locked); --c-lip: var(--locked-lip); color: var(--locked-text); -webkit-text-stroke: 0; cursor: default;
+      }
+      .btn--locked::before, .btn:disabled::before { display: none; }
+      .btn--small { min-height: 54px; padding: 6px 18px 2px; font-size: 20px; border-radius: 18px; --lip: 6px; -webkit-text-stroke-width: 4px; }
+      .pulse { animation: pulse 0.7s ease-in-out infinite alternate; }
+      @keyframes pulse { to { scale: 1.04; } }
+
+      /* ---------- Phần đầu: trời, mây, mặt trời, đồi ---------- */
+      .hero {
+        position: relative; overflow: hidden;
+        background: linear-gradient(var(--sky-top), var(--sky-bottom) 80%);
+        padding: max(16px, env(safe-area-inset-top)) 16px 0;
+      }
+      .topbar {
+        position: relative; z-index: 3;
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        max-width: 1160px; margin: 0 auto;
+      }
+      .studio {
+        display: inline-flex; align-items: center; gap: 10px;
+        height: 58px; padding: 0 20px 0 8px;
+        border: 3px solid var(--card-lip); border-radius: 29px;
+        background: var(--card); box-shadow: 2px 6px 0 var(--shade);
+        font-weight: 800; font-size: 22px; text-decoration: none;
+      }
+      .studio svg { width: 44px; height: 44px; }
+      .sun {
+        position: absolute; right: 8%; top: 84px; width: 116px; height: 116px; border-radius: 50%;
+        background: var(--sun);
+        box-shadow: 0 0 0 26px rgba(255, 241, 168, 0.35), 0 0 0 54px rgba(255, 241, 168, 0.18);
+      }
+      .cloud { position: absolute; width: 220px; left: 0; animation: drift linear infinite; pointer-events: none; }
+      @keyframes drift { from { transform: translateX(-260px); } to { transform: translateX(calc(100vw + 40px)); } }
+
+      .hero-copy { position: relative; z-index: 2; max-width: 900px; margin: 26px auto 0; text-align: center; }
+      .app-icon {
+        width: 96px; height: 96px; margin: 0 auto 14px;
+        border: 4px solid var(--ink); border-radius: 26px; overflow: hidden;
+        box-shadow: 0 8px 0 rgba(58, 46, 57, 0.45);
+        animation: bounce-in 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+      }
+      .app-icon img { width: 100%; height: 100%; }
+      @keyframes bounce-in { from { scale: 0.4; opacity: 0; } }
+      .hero h1 { margin: 0; font-size: clamp(46px, 9vw, 100px); line-height: 1.05; }
+      .hero h1 span { display: inline-block; animation: wobble 1.6s ease-in-out infinite alternate; }
+      @keyframes wobble { from { rotate: -1.4deg; } to { rotate: 1.4deg; } }
+      .subtitle {
+        margin: 14px 0 0; font-size: clamp(22px, 3vw, 32px); font-weight: 800; color: #fff;
+        -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; letter-spacing: 0.03em;
+      }
+      .pitch {
+        max-width: 660px; margin: 18px auto 0; padding: 12px 22px;
+        border-radius: 22px; background: rgba(255, 255, 255, 0.88); font-size: 19px;
+      }
+      .cta { display: flex; flex-wrap: wrap; gap: 22px 18px; justify-content: center; margin-top: 28px; }
+      .cta .btn { min-width: min(340px, 100%); }
+      .no-money {
+        display: inline-flex; align-items: center; gap: 8px; margin-top: 22px;
+        padding: 4px 16px 2px; border: 3px solid var(--card-lip); border-radius: 999px;
+        background: var(--card); font-size: 16px; font-weight: 800;
+      }
+      .no-money b { color: var(--green-ink); }
+
+      /* ---------- Sân khấu: Bi + quả bóng + bảng 5×5 chơi thử được ---------- */
+      .stage {
+        position: relative; z-index: 2;
+        display: grid; grid-template-columns: 1fr minmax(0, 400px) 1fr; align-items: end; gap: 24px;
+        max-width: 1000px; margin: 40px auto 0; padding-bottom: 34px;
+      }
+      .side { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-bottom: 60px; }
+      .mascot { width: 150px; height: 150px; overflow: visible; }
+      .mascot.bob { animation: bob 1.2s ease-in-out infinite alternate; }
+      @keyframes bob { to { transform: translateY(-8px); } }
+      .mascot.jump { animation: jump 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 3; }
+      @keyframes jump { 50% { transform: translateY(-34px) rotate(-6deg); } }
+      .bubble {
+        position: relative; max-width: 230px; margin: 0;
+        padding: 10px 16px 8px; border: 4px solid var(--ink); border-radius: 20px;
+        background: #fff; font-size: 17px; font-weight: 800; line-height: 1.3; text-align: center; min-height: 3.2em;
+      }
+      .bubble::after {
+        content: ''; position: absolute; left: 50%; bottom: -14px; width: 20px; height: 20px; margin-left: -10px;
+        background: #fff; border: solid var(--ink); border-width: 0 4px 4px 0; transform: rotate(45deg);
+      }
+
+      /* Quả bóng gọi mục (STYLE-GUIDE §4.5): vòng màu đổi theo lượt, đĩa trắng ở giữa. */
+      .ball {
+        --b: var(--pink); --b-lip: var(--pink-lip);
+        display: grid; place-items: center;
+        width: 168px; height: 168px; border-radius: 50%;
+        background: var(--b); border: 4px solid var(--ink);
+        box-shadow: inset 0 -10px 0 var(--b-lip), 0 10px 0 rgba(58, 46, 57, 0.4);
+      }
+      .ball.c1 { --b: var(--blue); --b-lip: var(--blue-lip); }
+      .ball.c2 { --b: var(--orange); --b-lip: var(--orange-lip); }
+      .ball.c3 { --b: var(--green); --b-lip: var(--green-lip); }
+      .ball.c4 { --b: var(--yellow); --b-lip: var(--yellow-lip); }
+      .ball.drop { animation: drop 0.42s cubic-bezier(0.3, 1.5, 0.5, 1); }
+      @keyframes drop { from { transform: translateY(-60px) scale(0.85); } }
+      .disc {
+        display: grid; place-content: center; text-align: center;
+        width: 118px; height: 118px; border-radius: 50%;
+        background: #fff; border: 4px solid var(--ink); padding: 8px;
+      }
+      .disc .num { font-size: 14px; color: var(--ink-soft); line-height: 1; }
+      .disc .label { font-size: 21px; font-weight: 800; line-height: 1.1; }
+      .ball-btn { padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: inherit; border-radius: 50%; }
+      .ball-btn:focus-visible { outline: 4px solid var(--yellow); outline-offset: 6px; }
+      .hint { margin: 0; padding: 4px 14px 2px; border-radius: 999px; background: rgba(255, 255, 255, 0.88); font-size: 15px; font-weight: 800; text-align: center; }
+
+      /* Bảng 5×5 (STYLE-GUIDE §4.3): ô trắng có gờ, cam nét đứt = vừa gọi chờ chạm, xanh lá = đã đánh dấu, vàng = ô tự do. */
+      .board {
+        padding: 14px; border-radius: 28px;
+        background: var(--panel); border: 4px solid var(--ink);
+        box-shadow: 0 10px 0 rgba(58, 46, 57, 0.45);
+      }
+      .board-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 4px 10px; font-weight: 800; font-size: 17px; }
+      .board-head .code {
+        padding: 2px 12px 0; border-radius: 999px; background: var(--card); border: 3px solid var(--card-lip);
+        font-variant-numeric: tabular-nums; letter-spacing: 0.12em; font-size: 16px;
+      }
+      .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+      .cell {
+        position: relative; aspect-ratio: 1; display: grid; place-items: center; padding: 3px;
+        border: 3px solid var(--card-lip); border-radius: 14px; background: var(--card);
+        box-shadow: 0 4px 0 var(--card-lip);
+        font: 700 clamp(11px, 2.9vw, 14px)/1.1 var(--font); color: var(--ink); text-align: center;
+        cursor: pointer; transition: transform 80ms ease-out; -webkit-tap-highlight-color: transparent; overflow: hidden;
+        word-break: keep-all; overflow-wrap: anywhere;
+      }
+      .cell:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--card-lip); }
+      .cell:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+      .cell.called { border: 3px dashed var(--orange); background: #fff3e0; box-shadow: 0 4px 0 var(--orange-lip); animation: pulse 0.6s ease-in-out infinite alternate; }
+      .cell.marked { border: 3px solid var(--green-lip); background: #d7f5bf; box-shadow: 0 4px 0 var(--green-lip); animation: none; }
+      .cell.marked::after {
+        content: '✓'; position: absolute; top: -2px; right: 1px; display: grid; place-items: center;
+        width: 18px; height: 18px; border-radius: 50%; background: var(--green); color: #fff; font-size: 12px; line-height: 1;
+      }
+      .cell.free { background: var(--yellow); border-color: var(--yellow-lip); box-shadow: 0 4px 0 var(--yellow-lip); font-weight: 800; cursor: default; }
+      .cell.win { background: var(--yellow); border-color: var(--yellow-lip); box-shadow: 0 4px 0 var(--yellow-lip); animation: pulse 0.35s ease-in-out infinite alternate; }
+      .cell.nope { animation: shake 0.3s; }
+      @keyframes shake { 25% { translate: -4px 0; } 75% { translate: 4px 0; } }
+      .bingo-btn { width: 100%; margin-top: 18px; font-size: 30px; min-height: 66px; }
+
+      .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 20; overflow: hidden; }
+      .confetti i {
+        position: absolute; top: -20px; width: 12px; height: 18px; border-radius: 3px;
+        animation: fall 1.8s cubic-bezier(0.3, 0.6, 0.6, 1) forwards;
+      }
+      @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+
+      .hills { position: absolute; left: 0; bottom: 0; width: 100%; height: 300px; z-index: 1; }
+
+      /* ---------- Phần dưới: bãi cỏ ---------- */
+      .lawn {
+        position: relative; padding: 40px 16px 0;
+        background:
+          radial-gradient(rgba(255, 255, 255, 0.16) 2.5px, transparent 3px) 0 0 / 44px 36px,
+          radial-gradient(rgba(58, 46, 57, 0.1) 2px, transparent 2.5px) 22px 18px / 60px 48px,
+          linear-gradient(var(--grass), var(--grass-dark));
+      }
+      .wrap { max-width: 1160px; margin: 0 auto; }
+      section { scroll-margin-top: 24px; }
+      section + section { margin-top: 80px; }
+      h2 { margin: 0 0 30px; text-align: center; font-size: clamp(34px, 5vw, 52px); line-height: 1.1; }
+
+      .card {
+        position: relative; padding: 26px 24px 22px; border-radius: 28px;
+        background: var(--panel); box-shadow: 0 10px 0 var(--card-lip), 4px 18px 0 var(--shade);
+      }
+      .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 26px; }
+      .badge {
+        display: grid; place-items: center; width: 60px; height: 60px; margin-bottom: 12px;
+        border-radius: 50%; border: 4px solid var(--ink);
+      }
+      .badge svg { width: 32px; height: 32px; }
+      .card h3 { margin: 0 0 6px; font-size: 25px; line-height: 1.15; font-weight: 800; }
+      .card p { margin: 0; color: var(--ink-soft); font-size: 18px; font-weight: 600; }
+
+      /* Ba bước: số trong quả bóng nhỏ, nối bằng đường chấm. */
+      .steps { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; counter-reset: s; }
+      .steps .card { text-align: center; padding-top: 52px; margin-top: 40px; }
+      .step-ball {
+        position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%);
+        display: grid; place-items: center; width: 78px; height: 78px; border-radius: 50%;
+        border: 4px solid var(--ink); box-shadow: inset 0 -7px 0 rgba(0, 0, 0, 0.16);
+      }
+      .step-ball span {
+        display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+        background: #fff; border: 3px solid var(--ink); font-size: 26px; font-weight: 800; padding-top: 3px;
+      }
+
+      .shots {
+        display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px;
+      }
+      .phone {
+        margin: 0; overflow: hidden; border: 5px solid var(--ink); border-radius: 30px;
+        background: var(--sky-bottom); box-shadow: 0 9px 0 rgba(58, 46, 57, 0.55);
+        aspect-ratio: 1320 / 2868;
+      }
+      .phone:nth-child(odd) { rotate: -1.5deg; }
+      .phone:nth-child(even) { rotate: 1.5deg; translate: 0 18px; }
+      .phone a { display: block; height: 100%; }
+      .phone img { width: 100%; height: 100%; object-fit: cover; }
+
+      .pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 0; padding: 0; list-style: none; }
+      .pills li {
+        display: inline-flex; align-items: center; gap: 10px;
+        padding: 6px 20px 4px 8px; border: 3px solid var(--card-lip); border-radius: 999px;
+        background: var(--card); box-shadow: 2px 6px 0 var(--shade); font-weight: 800; font-size: 19px;
+      }
+      .pills li::before {
+        content: '✓'; display: grid; place-items: center; flex: none;
+        width: 34px; height: 34px; border-radius: 50%; background: var(--green); color: #fff; font-size: 20px; line-height: 1;
+      }
+      .pills li:nth-child(3n + 2)::before { background: var(--blue); }
+      .pills li:nth-child(3n)::before { background: var(--pink); }
+
+      /* Hướng dẫn / hỏi đáp (trang này là Support URL trên App Store, phải có). */
+      .faq { max-width: 860px; margin: 0 auto; display: grid; gap: 16px; }
+      .faq details {
+        border-radius: 22px; background: var(--panel);
+        box-shadow: 0 7px 0 var(--card-lip), 3px 12px 0 var(--shade);
+      }
+      .faq summary {
+        display: flex; align-items: center; gap: 12px; padding: 16px 20px 12px;
+        cursor: pointer; list-style: none; font-size: 21px; font-weight: 800;
+      }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary::after {
+        content: '+'; margin-left: auto; display: grid; place-items: center; flex: none;
+        width: 34px; height: 34px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 24px; line-height: 1; padding-top: 2px;
+        box-shadow: 0 3px 0 var(--blue-lip);
+      }
+      .faq details[open] summary::after { content: '–'; background: var(--orange); box-shadow: 0 3px 0 var(--orange-lip); }
+      .faq .ans { padding: 0 22px 18px; color: var(--ink-soft); font-weight: 600; }
+      .faq .ans p { margin: 0 0 8px; }
+      .faq .ans a { color: var(--blue-ink); }
+
+      /* Bảng cuối: thẻ trắng ngà, dải vàng BINGO đè mép trên (giống bảng thắng trong app). */
+      .final {
+        position: relative; max-width: 760px; margin: 120px auto 0; padding: 78px 24px 40px;
+        border-radius: 32px; background: var(--panel);
+        box-shadow: 0 10px 0 var(--card-lip), 4px 24px 0 rgba(30, 26, 43, 0.25); text-align: center;
+      }
+      .ribbon {
+        position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%);
+        width: min(540px, 92%); padding: 16px 20px 12px; border-radius: 999px;
+        background: var(--yellow); box-shadow: 0 8px 0 var(--yellow-lip);
+        font-size: clamp(28px, 4.4vw, 44px); line-height: 1.1;
+      }
+      .ribbon::before {
+        content: ''; position: absolute; left: 18px; right: 18px; top: 6px; height: 30%;
+        border-radius: 999px; background: rgba(255, 255, 255, 0.25);
+      }
+      .final .mascot { width: 110px; height: 110px; margin: 0 auto 6px; }
+      .final p { margin: 0 auto 26px; max-width: 540px; color: var(--ink-soft); font-size: 20px; }
+
+      footer { margin-top: 90px; padding: 0 0 max(28px, env(safe-area-inset-bottom)); text-align: center; }
+      .foot-pill {
+        display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 18px;
+        padding: 10px 26px 8px; border: 3px solid var(--card-lip); border-radius: 28px;
+        background: var(--card); box-shadow: 2px 6px 0 var(--shade); font-size: 17px; font-weight: 700;
+      }
+      .foot-pill a { color: var(--blue-ink); }
+
+      @media (max-width: 900px) {
+        .shots { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(46vw, 230px); overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 6px 34px; margin: 0 -16px; padding-inline: 16px; }
+        .phone { scroll-snap-align: center; }
+        .steps { grid-template-columns: 1fr; gap: 10px; }
+      }
+      @media (max-width: 760px) {
+        body { font-size: 17px; }
+        .studio { height: 52px; font-size: 19px; padding-right: 16px; }
+        .studio svg { width: 38px; height: 38px; }
+        .sun { width: 76px; height: 76px; top: 90px; right: 4%; }
+        .cta .btn { width: 100%; }
+        .btn { font-size: 21px; min-height: 64px; padding-left: 18px; padding-right: 18px; }
+        .subtitle { -webkit-text-stroke-width: 4px; line-height: 1.35; }
+        .app-icon { width: 80px; height: 80px; border-radius: 22px; }
+        /* Điện thoại: Bi + bóng lên trên bảng, cùng một hàng. */
+        .stage { grid-template-columns: 1fr 1fr; gap: 10px 8px; margin-top: 28px; }
+        .stage .board-wrap { grid-column: 1 / -1; grid-row: 2; }
+        .side { padding-bottom: 0; gap: 8px; }
+        .mascot { width: 96px; height: 96px; }
+        .bubble { font-size: 14px; max-width: 44vw; padding: 7px 10px 5px; border-width: 3px; }
+        .ball { width: 128px; height: 128px; }
+        .disc { width: 90px; height: 90px; }
+        .disc .label { font-size: 17px; }
+        .hint { font-size: 13px; }
+        .final { padding-left: 16px; padding-right: 16px; }
+        .final .btn { font-size: 19px; padding-left: 12px; padding-right: 12px; gap: 8px; }
+        .faq summary { font-size: 19px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation: none !important; transition: none !important; }
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hero">
+      <div class="sun" aria-hidden="true"></div>
+      <svg class="cloud" style="top: 96px; animation-duration: 70s; animation-delay: -12s" viewBox="0 0 220 90" aria-hidden="true"><path fill="#fff" d="M40 80h140a34 34 0 0 0 0-68 46 46 0 0 0-86-4 34 34 0 0 0-54 26A24 24 0 0 0 40 80z" /></svg>
+      <svg class="cloud" style="top: 260px; width: 160px; animation-duration: 95s; animation-delay: -60s; opacity: 0.95" viewBox="0 0 220 90" aria-hidden="true"><path fill="#fff" d="M40 80h140a34 34 0 0 0 0-68 46 46 0 0 0-86-4 34 34 0 0 0-54 26A24 24 0 0 0 40 80z" /></svg>
+      <svg class="cloud" style="top: 40px; width: 180px; animation-duration: 85s; animation-delay: -38s" viewBox="0 0 220 90" aria-hidden="true"><path fill="#fff" d="M40 80h140a34 34 0 0 0 0-68 46 46 0 0 0-86-4 34 34 0 0 0-54 26A24 24 0 0 0 40 80z" /></svg>
+
+      <header class="topbar">
+        <a class="studio" href="/" aria-label="NTV Play: all apps" data-i18n-label="studioLabel">
+          <svg viewBox="-6 -14 214 214" aria-hidden="true"><rect x="22" y="40" width="156" height="150" rx="44" fill="rgba(30,26,43,.22)" /><rect x="16" y="28" width="168" height="158" rx="46" fill="#46a302" stroke="#3a2e39" stroke-width="8" /><rect x="16" y="16" width="168" height="152" rx="46" fill="#58cc02" stroke="#3a2e39" stroke-width="8" /><rect x="40" y="30" width="120" height="26" rx="13" fill="rgba(255,255,255,.22)" /><path d="M80 56 L80 128 Q80 140 91 134 L143 103 Q153 97 143 91 L91 60 Q80 54 80 66Z" fill="#fff" stroke="#3a2e39" stroke-width="8" stroke-linejoin="round" /><path transform="translate(166 18) rotate(12)" d="M0 -26 L7.6 -8.2 L26 -8 L11.6 4.2 L16.2 23 L0 12.6 L-16.2 23 L-11.6 4.2 L-26 -8 L-7.6 -8.2Z" fill="#ffc800" stroke="#3a2e39" stroke-width="6" stroke-linejoin="round" /></svg>
+          NTV Play
+        </a>
+        <button class="btn btn--blue btn--small" id="lang" type="button" aria-label="Tiếng Việt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4.3" ry="9" /><path d="M3 12h18" /></svg>
+          <span id="lang-label">VI</span>
+        </button>
+      </header>
+
+      <main class="hero-copy">
+        <div class="app-icon"><img src="/bingo/img/icon.png" alt="" width="96" height="96" /></div>
+        <h1 class="title-text"><span data-i18n="title">WORD BINGO</span></h1>
+        <p class="subtitle" data-i18n="subtitle">Host on one phone, join by QR</p>
+        <p class="pitch" data-i18n="pitch">Turn any word list into a bingo game for your class, your family or a group of friends. One person hosts, everyone joins with a code or a QR scan, and the game starts in seconds.</p>
+        <div class="cta">
+          <a class="btn btn--locked" data-store="play" aria-disabled="true" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z" /></svg>
+            <span data-i18n="storePlay">Get it on Google Play</span>
+          </a>
+          <a class="btn btn--locked" data-store="appstore" aria-disabled="true" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701" /></svg>
+            <span data-i18n="storeApple">Download on the App Store</span>
+          </a>
+        </div>
+        <p class="no-money" data-i18n-html="noMoney"><b>Free.</b> No betting, no money, no prizes.</p>
+      </main>
+
+      <!-- Bảng chơi thử: quả bóng tự gọi mục, chạm ô vừa gọi, đủ hàng thì bấm BINGO. -->
+      <div class="stage" id="try">
+        <div class="side">
+          <p class="bubble" id="bubble" aria-live="polite">Try it! Tap the item I just called.</p>
+          <svg class="mascot bob" id="bi" viewBox="0 0 120 120" aria-hidden="true">
+            <ellipse cx="60" cy="108" rx="30" ry="6" fill="rgba(30,26,43,.18)" />
+            <path d="M30 76 q-12 4 -16 -6" stroke="#3a2e39" stroke-width="5" fill="none" stroke-linecap="round" />
+            <path d="M90 76 q12 4 16 -6" stroke="#3a2e39" stroke-width="5" fill="none" stroke-linecap="round" />
+            <circle cx="60" cy="62" r="40" fill="#ff6fb1" stroke="#3a2e39" stroke-width="4" />
+            <path d="M22 70 a40 40 0 0 0 76 0 a40 12 0 0 1 -76 0z" fill="#e0559a" />
+            <rect x="21" y="50" width="78" height="16" rx="8" fill="#fff" stroke="#3a2e39" stroke-width="3" />
+            <ellipse cx="44" cy="36" rx="10" ry="5" fill="rgba(255,255,255,.4)" transform="rotate(-25 44 36)" />
+            <g id="bi-face">
+              <circle cx="48" cy="58" r="4.5" fill="#3a2e39" /><circle cx="72" cy="58" r="4.5" fill="#3a2e39" />
+              <circle cx="38" cy="76" r="5" fill="#ff3d8f" opacity=".6" /><circle cx="82" cy="76" r="5" fill="#ff3d8f" opacity=".6" />
+              <path d="M52 76 q8 8 16 0" stroke="#3a2e39" stroke-width="4" fill="none" stroke-linecap="round" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="board-wrap">
+          <div class="board">
+            <div class="board-head"><span data-i18n="boardTitle">Animals</span><span class="code" aria-hidden="true">BINGO</span></div>
+            <div class="grid" id="grid" role="grid" aria-label="Bingo card"></div>
+          </div>
+          <button class="btn btn--yellow bingo-btn" id="bingo" type="button" disabled>BINGO!</button>
+        </div>
+
+        <div class="side">
+          <button class="ball-btn" id="next" type="button" aria-label="Call next item" data-i18n-label="nextLabel">
+            <div class="ball c0" id="ball"><div class="disc"><span class="num" id="ball-num"></span><span class="label" id="ball-label">…</span></div></div>
+          </button>
+          <p class="hint" data-i18n="ballHint">Tap the ball to call the next item</p>
+        </div>
+      </div>
+
+      <svg class="hills" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#b6e3a3" d="M0 150 Q220 60 470 140 T960 120 T1440 110 V300 H0Z" />
+        <path fill="#8fd17a" d="M0 210 Q320 140 640 200 T1440 180 V300 H0Z" />
+        <path fill="#6fbf58" d="M0 262 Q400 230 760 262 T1440 250 V300 H0Z" />
+      </svg>
     </div>
 
-    <p class="muted"><a href="/bingo/privacy.html">Chính sách riêng tư · Privacy</a> · <a href="/bingo/terms.html">Điều khoản · Terms</a></p>
-    <p class="muted">Liên hệ · Contact: <a href="mailto:laptrinhdeom@gmail.com">laptrinhdeom@gmail.com</a></p>
-  </div>
-<script>
-  // Chưa có App Store ID (link còn là trang chủ App Store): ẩn nút, tránh link chết.
-  (function () { var a = document.getElementById('ios'); if (a && /^https:\/\/apps\.apple\.com\/?$/.test(a.href)) a.style.display = 'none'; })();
-</script>
-</body>
+    <div class="lawn">
+      <div class="wrap">
+        <section id="features">
+          <h2 class="title-text" data-i18n="featuresTitle">One game, the whole class</h2>
+          <div class="features">
+            <article class="card">
+              <div class="badge" style="background: var(--green)">
+                <svg viewBox="0 0 34 34" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M7 9h20M7 17h20M7 25h12" /></svg>
+              </div>
+              <h3 data-i18n="f1Title">Any word list</h3>
+              <p data-i18n="f1Text">Type 24–120 items (vocabulary, maths answers, classmates' names) or pick a ready-made set: animals, fruit, jobs, transport and more.</p>
+            </article>
+            <article class="card">
+              <div class="badge" style="background: var(--blue)">
+                <svg viewBox="0 0 34 34" aria-hidden="true"><g fill="#fff"><rect x="4" y="4" width="11" height="11" rx="2" /><rect x="19" y="4" width="11" height="11" rx="2" /><rect x="4" y="19" width="11" height="11" rx="2" /><rect x="20" y="20" width="4" height="4" /><rect x="26" y="20" width="4" height="4" /><rect x="20" y="26" width="4" height="4" /><rect x="26" y="26" width="4" height="4" /></g><g fill="#1cb0f6"><rect x="7.5" y="7.5" width="4" height="4" /><rect x="22.5" y="7.5" width="4" height="4" /><rect x="7.5" y="22.5" width="4" height="4" /></g></svg>
+              </div>
+              <h3 data-i18n="f2Title">Join with a code or QR</h3>
+              <p data-i18n="f2Text">Show the big room code and QR on a projector or TV. Players join from their own phones. No account, no sign-in.</p>
+            </article>
+            <article class="card">
+              <div class="badge" style="background: var(--orange)">
+                <svg viewBox="0 0 34 34" fill="none" stroke="#fff" stroke-width="3.4" aria-hidden="true"><circle cx="17" cy="17" r="12" /><circle cx="17" cy="17" r="6" fill="#fff" /></svg>
+              </div>
+              <h3 data-i18n="f3Title">Every card is different</h3>
+              <p data-i18n="f3Text">Each player gets their own 5×5 card. The app can read each item aloud, and it checks every BINGO for you.</p>
+            </article>
+            <article class="card">
+              <div class="badge" style="background: var(--pink)">
+                <svg viewBox="0 0 34 34" aria-hidden="true"><path fill="#fff" d="M17 3 29 8v8c0 8-5.4 13-12 15C10.4 29 5 24 5 16V8z" /><path d="M11.5 17l4 4 7-8" fill="none" stroke="#ff6fb1" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </div>
+              <h3 data-i18n="f4Title">Safe for the classroom</h3>
+              <p data-i18n="f4Text">No chat, no public rooms. Child mode with friendly preset names. Hosts can lock the room, hide names and remove players.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="how">
+          <h2 class="title-text" data-i18n="howTitle">Three steps to BINGO</h2>
+          <div class="steps">
+            <article class="card">
+              <div class="step-ball" style="background: var(--green)"><span>1</span></div>
+              <h3 data-i18n="s1Title">Host a game</h3>
+              <p data-i18n="s1Text">Type a list or pick a topic, then tap Create room.</p>
+            </article>
+            <article class="card">
+              <div class="step-ball" style="background: var(--blue)"><span>2</span></div>
+              <h3 data-i18n="s2Title">Everyone joins</h3>
+              <p data-i18n="s2Text">Players type the 5-character code or scan the QR with their phone camera.</p>
+            </article>
+            <article class="card">
+              <div class="step-ball" style="background: var(--orange)"><span>3</span></div>
+              <h3 data-i18n="s3Title">Call and shout BINGO!</h3>
+              <p data-i18n="s3Text">Call items one by one. A full row, column or diagonal wins.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="shots">
+          <h2 class="title-text" data-i18n="shotsTitle">Screenshots</h2>
+          <div class="shots">
+            <figure class="phone"><a href="/bingo/img/en-home.jpg" data-shot-link="home" target="_blank" rel="noopener"><img src="/bingo/img/en-home.jpg" data-shot="home" alt="Home screen: host or join a game" data-i18n-alt="homeAlt" width="460" height="1000" loading="lazy" /></a></figure>
+            <figure class="phone"><a href="/bingo/img/en-host-invite.jpg" data-shot-link="host-invite" target="_blank" rel="noopener"><img src="/bingo/img/en-host-invite.jpg" data-shot="host-invite" alt="Room code and QR code for players to join" data-i18n-alt="inviteAlt" width="460" height="1000" loading="lazy" /></a></figure>
+            <figure class="phone"><a href="/bingo/img/en-play.jpg" data-shot-link="play" target="_blank" rel="noopener"><img src="/bingo/img/en-play.jpg" data-shot="play" alt="A 5×5 bingo card with marked cells" data-i18n-alt="playAlt" width="460" height="1000" loading="lazy" /></a></figure>
+            <figure class="phone"><a href="/bingo/img/en-bingo.jpg" data-shot-link="bingo" target="_blank" rel="noopener"><img src="/bingo/img/en-bingo.jpg" data-shot="bingo" alt="BINGO! celebration with confetti" data-i18n-alt="bingoAlt" width="460" height="1000" loading="lazy" /></a></figure>
+            <figure class="phone"><a href="/bingo/img/en-solo.jpg" data-shot-link="solo" target="_blank" rel="noopener"><img src="/bingo/img/en-solo.jpg" data-shot="solo" alt="Playing solo against computer players" data-i18n-alt="soloAlt" width="460" height="1000" loading="lazy" /></a></figure>
+          </div>
+        </section>
+
+        <section id="safe">
+          <h2 class="title-text" data-i18n="safeTitle">Just words and laughter</h2>
+          <ul class="pills" id="pills">
+            <li>No betting, no money</li>
+            <li>No account needed</li>
+            <li>No chat</li>
+            <li>No public rooms</li>
+            <li>Bad words filtered</li>
+            <li>Child mode</li>
+            <li>Rooms deleted within 24 hours</li>
+            <li>Solo play, even offline</li>
+            <li>English &amp; Vietnamese</li>
+          </ul>
+        </section>
+
+        <!-- Hướng dẫn: giữ id="help" (link hỗ trợ trỏ về đây). Chữ dài nên mỗi ngôn ngữ một khối, đổi bằng hidden. -->
+        <section id="help">
+          <h2 class="title-text" data-i18n="helpTitle">Help</h2>
+          <div class="faq" data-lang-block="en">
+            <details open>
+              <summary>Host a game</summary>
+              <div class="ans"><p>Tap <b>Host a game</b>, type a list (24–120 items) or pick a topic, then tap <b>Create room</b>. Show the room code / QR code, tap <b>Start calling</b>, then <b>Next item</b>.</p></div>
+            </details>
+            <details>
+              <summary>Join a game</summary>
+              <div class="ans"><p>Tap <b>Join a game</b>, type the 5-character code (or scan the QR with your phone camera), tap the called items and press <b>BINGO</b> when a line is complete.</p></div>
+            </details>
+            <details>
+              <summary>Report a problem</summary>
+              <div class="ans"><p>In a room, open the ⋮ menu → <b>Report</b>. We review reports within 24 hours. Hosts can also hide names, remove players and lock the room.</p></div>
+            </details>
+            <details>
+              <summary>Children</summary>
+              <div class="ans"><p>Players aged 13 or younger get a child mode: preset names, no free typing, no chat. Parents and teachers can turn off online play in Settings.</p></div>
+            </details>
+            <details>
+              <summary>Your data</summary>
+              <div class="ans"><p>No account needed. Rooms and nicknames are deleted automatically within 24 hours. Details: <a href="/bingo/privacy.html">Privacy policy</a>.</p></div>
+            </details>
+          </div>
+          <div class="faq" data-lang-block="vi" hidden>
+            <details open>
+              <summary>Tạo phòng</summary>
+              <div class="ans"><p>Bấm <b>Tạo phòng</b>, nhập danh sách (24–120 mục) hoặc chọn chủ đề có sẵn, bấm <b>Tạo phòng</b>. Chiếu mã phòng / mã QR lên màn hình, bấm <b>Bắt đầu gọi</b> rồi <b>Gọi tiếp</b>.</p></div>
+            </details>
+            <details>
+              <summary>Vào phòng</summary>
+              <div class="ans"><p>Bấm <b>Vào phòng</b>, nhập mã 5 ký tự (hoặc quét QR bằng camera điện thoại), chạm các mục được gọi, đủ một hàng thì bấm <b>BINGO</b>.</p></div>
+            </details>
+            <details>
+              <summary>Báo cáo nội dung xấu</summary>
+              <div class="ans"><p>Trong phòng, mở menu ⋮ → <b>Báo cáo</b>. Chúng tôi xử lý trong 24 giờ. Chủ phòng còn ẩn tên, mời người chơi ra và khoá phòng được.</p></div>
+            </details>
+            <details>
+              <summary>Trẻ em</summary>
+              <div class="ans"><p>Người chơi từ 13 tuổi trở xuống dùng chế độ trẻ em: tên chọn sẵn, không gõ chữ tự do, không chat. Cha mẹ / thầy cô tắt được chơi online trong Cài đặt.</p></div>
+            </details>
+            <details>
+              <summary>Dữ liệu của bạn</summary>
+              <div class="ans"><p>Không cần tài khoản. Phòng và biệt danh tự xoá trong vòng 24 giờ. Chi tiết: <a href="/bingo/privacy.html">Chính sách riêng tư</a>.</p></div>
+            </details>
+          </div>
+        </section>
+
+        <section class="final">
+          <div class="ribbon title-text" data-i18n="finalTitle">Ready to shout BINGO?</div>
+          <svg class="mascot" viewBox="0 0 120 120" aria-hidden="true">
+            <ellipse cx="60" cy="108" rx="30" ry="6" fill="rgba(30,26,43,.18)" />
+            <path d="M30 76 q-12 4 -16 -6" stroke="#3a2e39" stroke-width="5" fill="none" stroke-linecap="round" />
+            <path d="M90 76 q12 4 16 -6" stroke="#3a2e39" stroke-width="5" fill="none" stroke-linecap="round" />
+            <circle cx="60" cy="62" r="40" fill="#ff6fb1" stroke="#3a2e39" stroke-width="4" />
+            <path d="M22 70 a40 40 0 0 0 76 0 a40 12 0 0 1 -76 0z" fill="#e0559a" />
+            <rect x="21" y="50" width="78" height="16" rx="8" fill="#fff" stroke="#3a2e39" stroke-width="3" />
+            <ellipse cx="44" cy="36" rx="10" ry="5" fill="rgba(255,255,255,.4)" transform="rotate(-25 44 36)" />
+            <path d="M43 60 l5 -5 l5 5 M67 60 l5 -5 l5 5" stroke="#3a2e39" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M48 74 q12 16 24 0 z" fill="#3a2e39" /><path d="M54 80 q6 4 12 0" fill="#ff8fa3" />
+            <circle cx="38" cy="76" r="5" fill="#ff3d8f" opacity=".6" /><circle cx="82" cy="76" r="5" fill="#ff3d8f" opacity=".6" />
+            <path d="M14 64 l-6 -14 M106 64 l6 -14" stroke="#ffc800" stroke-width="5" stroke-linecap="round" />
+          </svg>
+          <p data-i18n="finalText">Free. No account. One phone to host, and the whole room plays.</p>
+          <div class="cta" style="margin-top: 0">
+            <a class="btn btn--locked" data-store="play" aria-disabled="true" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z" /></svg>
+              <span data-i18n="storePlay">Get it on Google Play</span>
+            </a>
+            <a class="btn btn--locked" data-store="appstore" aria-disabled="true" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701" /></svg>
+              <span data-i18n="storeApple">Download on the App Store</span>
+            </a>
+          </div>
+        </section>
+
+        <footer>
+          <div class="foot-pill">
+            <span>© 2026 NTV Play</span>
+            <a href="/" data-i18n="allApps">All apps</a>
+            <a href="/bingo/privacy.html" data-legal="privacy" data-i18n="privacy">Privacy policy</a>
+            <a href="/bingo/terms.html" data-legal="terms" data-i18n="terms">Terms</a>
+            <a href="" id="contact" hidden data-i18n="contact">Contact</a>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <script>
+      // Cấu hình: link cửa hàng (live: false thì nút xám "Sắp có"), email liên hệ.
+      // deploy-pages.sh và check:dist kiểm tra link App Store còn là link giữ chỗ hay không: giữ link có ID ở đây.
+      const CONFIG = {
+        stores: {
+          play: { url: 'https://play.google.com/store/apps/details?id=com.ntvplay.bingo', live: true },
+          appstore: { url: 'https://apps.apple.com/app/id6844594731', live: true },
+        },
+        email: 'laptrinhdeom@gmail.com',
+      };
+
+      const T = {
+        en: {
+          pageTitle: 'Word Bingo: Class & Family · NTV Play',
+          description: 'Word bingo for classrooms, families and friends. One person hosts, everyone joins with a code or QR. No betting, no money, no account. Free on Android and iOS.',
+          studioLabel: 'NTV Play: all apps',
+          title: 'WORD BINGO',
+          subtitle: 'Host on one phone, join by QR',
+          pitch: 'Turn any word list into a bingo game for your class, your family or a group of friends. One person hosts, everyone joins with a code or a QR scan, and the game starts in seconds.',
+          noMoney: '<b>Free.</b> No betting, no money, no prizes.',
+          storePlay: 'Get it on Google Play',
+          storeApple: 'Download on the App Store',
+          storeSoon: 'Coming soon',
+          boardTitle: 'Animals',
+          nextLabel: 'Call next item',
+          ballHint: 'Tap the ball to call the next item',
+          callNo: (n) => `#${n}`,
+          says: {
+            start: 'Try it! Tap the item I just called.',
+            good: ['Nice!', 'Got it!', 'Keep going!', 'Sharp eyes!'],
+            nope: 'Not called yet. Look at the ball!',
+            ready: 'A full line! Press BINGO!',
+            win: 'BINGO! You win!',
+            again: 'New card. Let’s play again!',
+          },
+          free: 'Free',
+          items: ['Cat', 'Dog', 'Cow', 'Duck', 'Frog', 'Bear', 'Lion', 'Tiger', 'Horse', 'Sheep', 'Goat', 'Pig', 'Fox', 'Owl', 'Bee', 'Ant', 'Fish', 'Crab', 'Seal', 'Wolf', 'Deer', 'Zebra', 'Panda', 'Koala', 'Snake', 'Mouse', 'Rabbit', 'Monkey', 'Turtle', 'Whale', 'Shark', 'Camel', 'Hippo', 'Goose', 'Snail', 'Eagle'],
+          featuresTitle: 'One game, the whole class',
+          f1Title: 'Any word list',
+          f1Text: "Type 24–120 items (vocabulary, maths answers, classmates' names) or pick a ready-made set: animals, fruit, jobs, transport and more.",
+          f2Title: 'Join with a code or QR',
+          f2Text: 'Show the big room code and QR on a projector or TV. Players join from their own phones. No account, no sign-in.',
+          f3Title: 'Every card is different',
+          f3Text: 'Each player gets their own 5×5 card. The app can read each item aloud, and it checks every BINGO for you.',
+          f4Title: 'Safe for the classroom',
+          f4Text: 'No chat, no public rooms. Child mode with friendly preset names. Hosts can lock the room, hide names and remove players.',
+          howTitle: 'Three steps to BINGO',
+          s1Title: 'Host a game',
+          s1Text: 'Type a list or pick a topic, then tap Create room.',
+          s2Title: 'Everyone joins',
+          s2Text: 'Players type the 5-character code or scan the QR with their phone camera.',
+          s3Title: 'Call and shout BINGO!',
+          s3Text: 'Call items one by one. A full row, column or diagonal wins.',
+          shotsTitle: 'Screenshots',
+          homeAlt: 'Home screen: host or join a game',
+          inviteAlt: 'Room code and QR code for players to join',
+          playAlt: 'A 5×5 bingo card with marked cells',
+          bingoAlt: 'BINGO! celebration with confetti',
+          soloAlt: 'Playing solo against computer players',
+          safeTitle: 'Just words and laughter',
+          pills: ['No betting, no money', 'No account needed', 'No chat', 'No public rooms', 'Bad words filtered', 'Child mode', 'Rooms deleted within 24 hours', 'Solo play, even offline', 'English & Vietnamese'],
+          helpTitle: 'Help',
+          finalTitle: 'Ready to shout BINGO?',
+          finalText: 'Free. No account. One phone to host, and the whole room plays.',
+          allApps: 'All apps',
+          privacy: 'Privacy policy',
+          terms: 'Terms',
+          contact: 'Contact',
+          otherLang: 'Tiếng Việt',
+        },
+        vi: {
+          pageTitle: 'Bingo Vui: Lớp học & Gia đình · NTV Play',
+          description: 'Bingo chữ cho lớp học, gia đình và nhóm bạn. Một người làm chủ phòng, mọi người vào bằng mã hoặc QR. Không cược, không tiền, không tài khoản. Miễn phí trên Android và iOS.',
+          studioLabel: 'NTV Play: tất cả app',
+          title: 'BINGO VUI',
+          subtitle: 'Cả lớp cùng chơi, quét QR vào',
+          pitch: 'Biến bất kỳ danh sách từ nào thành một ván bingo cho lớp học, gia đình hay nhóm bạn. Một người làm chủ phòng, mọi người vào bằng mã hoặc quét QR, vài giây là chơi được.',
+          noMoney: '<b>Miễn phí.</b> Không cược, không tiền, không phần thưởng.',
+          storePlay: 'Tải trên Google Play',
+          storeApple: 'Tải trên App Store',
+          storeSoon: 'Sắp có',
+          boardTitle: 'Con vật',
+          nextLabel: 'Gọi mục tiếp theo',
+          ballHint: 'Chạm quả bóng để gọi tiếp',
+          callNo: (n) => `#${n}`,
+          says: {
+            start: 'Chơi thử nhé! Chạm ô vừa được gọi.',
+            good: ['Giỏi lắm!', 'Đúng rồi!', 'Tiếp nào!', 'Mắt tinh ghê!'],
+            nope: 'Ô này chưa gọi. Nhìn quả bóng nhé!',
+            ready: 'Đủ một hàng rồi! Bấm BINGO!',
+            win: 'BINGO! Bạn thắng rồi!',
+            again: 'Bảng mới. Chơi lại nào!',
+          },
+          free: 'Tự do',
+          items: ['Con mèo', 'Con chó', 'Con bò', 'Con vịt', 'Con ếch', 'Con gấu', 'Sư tử', 'Con hổ', 'Con ngựa', 'Con cừu', 'Con dê', 'Con lợn', 'Con cáo', 'Con cú', 'Con ong', 'Con kiến', 'Con cá', 'Con cua', 'Hải cẩu', 'Chó sói', 'Con hươu', 'Ngựa vằn', 'Gấu trúc', 'Gấu koala', 'Con rắn', 'Con chuột', 'Con thỏ', 'Con khỉ', 'Con rùa', 'Cá voi', 'Cá mập', 'Lạc đà', 'Hà mã', 'Con ngỗng', 'Ốc sên', 'Đại bàng'],
+          featuresTitle: 'Một trò, cả lớp cùng chơi',
+          f1Title: 'Danh sách nào cũng được',
+          f1Text: 'Tự nhập 24–120 mục (từ vựng, đáp số phép tính, tên các bạn trong lớp) hoặc chọn bộ có sẵn: con vật, trái cây, nghề nghiệp, xe cộ…',
+          f2Title: 'Vào bằng mã hoặc QR',
+          f2Text: 'Chiếu mã phòng cỡ lớn và mã QR lên máy chiếu hoặc TV. Mọi người vào bằng điện thoại của mình. Không tài khoản, không đăng nhập.',
+          f3Title: 'Mỗi bảng một khác',
+          f3Text: 'Mỗi người một bảng 5×5 riêng. App đọc to mục vừa gọi và tự kiểm tra mọi lần BINGO.',
+          f4Title: 'An toàn cho lớp học',
+          f4Text: 'Không chat, không phòng công khai. Chế độ trẻ em với tên chọn sẵn. Chủ phòng khoá phòng, ẩn tên, mời người chơi ra được.',
+          howTitle: 'Ba bước tới BINGO',
+          s1Title: 'Tạo phòng',
+          s1Text: 'Nhập danh sách hoặc chọn chủ đề, bấm Tạo phòng.',
+          s2Title: 'Mọi người vào phòng',
+          s2Text: 'Nhập mã 5 ký tự hoặc quét QR bằng camera điện thoại.',
+          s3Title: 'Gọi và hô BINGO!',
+          s3Text: 'Gọi từng mục. Đủ một hàng ngang, dọc hoặc chéo là thắng.',
+          shotsTitle: 'Ảnh trong app',
+          homeAlt: 'Màn chính: tạo phòng hoặc vào phòng',
+          inviteAlt: 'Mã phòng và mã QR để mọi người vào',
+          playAlt: 'Bảng bingo 5×5 đã đánh dấu vài ô',
+          bingoAlt: 'Màn BINGO! với pháo giấy',
+          soloAlt: 'Chơi một mình với bạn máy',
+          safeTitle: 'Chỉ có chữ và tiếng cười',
+          pills: ['Không cược, không tiền', 'Không cần tài khoản', 'Không chat', 'Không phòng công khai', 'Lọc từ không phù hợp', 'Chế độ trẻ em', 'Phòng tự xoá trong 24 giờ', 'Chơi một mình, không cần mạng', 'Tiếng Việt & tiếng Anh'],
+          helpTitle: 'Hướng dẫn',
+          finalTitle: 'Sẵn sàng hô BINGO?',
+          finalText: 'Miễn phí. Không cần tài khoản. Một điện thoại làm chủ phòng, cả phòng cùng chơi.',
+          allApps: 'Tất cả app',
+          privacy: 'Chính sách riêng tư',
+          terms: 'Điều khoản',
+          contact: 'Liên hệ',
+          otherLang: 'English',
+        },
+      };
+
+      const storage = {
+        get() { try { return localStorage.getItem('ntv.lang'); } catch { return null; } },
+        set(v) { try { localStorage.setItem('ntv.lang', v); } catch {} },
+      };
+      const pick = (v) => (v === 'vi' || v === 'en' ? v : null);
+      const browserLang = (navigator.languages || [navigator.language]).some((l) => /^vi\b/i.test(l || '')) ? 'vi' : 'en';
+      let lang = pick(new URLSearchParams(location.search).get('lang')) || pick(storage.get()) || browserLang;
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const $ = (id) => document.getElementById(id);
+
+      // ---------- Bảng chơi thử ----------
+      const LINES = [];
+      for (let i = 0; i < 5; i++) {
+        LINES.push([0, 1, 2, 3, 4].map((j) => i * 5 + j));
+        LINES.push([0, 1, 2, 3, 4].map((j) => j * 5 + i));
+      }
+      LINES.push([0, 6, 12, 18, 24], [4, 8, 12, 16, 20]);
+      const FREE = 12;
+      const shuffle = (a) => {
+        const b = a.slice();
+        for (let i = b.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [b[i], b[j]] = [b[j], b[i]];
+        }
+        return b;
+      };
+      let game;
+      let timer = 0;
+      const AUTO_MS = 3200;
+
+      function newGame() {
+        const pool = T[lang].items.map((_, i) => i);
+        const card = shuffle(pool).slice(0, 24);
+        card.splice(FREE, 0, -1);
+        // Mục trên bảng được gọi sớm hơn (2/3 lượt đầu), để ván thử xong nhanh.
+        const onCard = shuffle(card.filter((x) => x >= 0));
+        const off = shuffle(pool.filter((x) => !card.includes(x)));
+        const calls = [];
+        while (onCard.length || off.length) {
+          if (onCard.length) calls.push(onCard.shift());
+          if (onCard.length) calls.push(onCard.shift());
+          if (off.length) calls.push(off.shift());
+        }
+        game = { card, calls, n: 0, called: new Set(), marked: new Set([FREE]), won: false };
+        renderBoard();
+        showBall();
+        say(T[lang].says.start);
+        $('bingo').disabled = true;
+        $('bingo').classList.remove('pulse');
+        schedule();
+      }
+
+      function renderBoard() {
+        const t = T[lang];
+        const cells = game.card.map((item, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'cell';
+          b.dataset.i = i;
+          if (i === FREE) {
+            b.classList.add('free');
+            b.innerHTML = '<span aria-hidden="true">★</span>';
+            b.append(t.free);
+            b.disabled = true;
+          } else {
+            b.textContent = t.items[item];
+          }
+          return b;
+        });
+        $('grid').replaceChildren(...cells);
+        refresh();
+      }
+
+      function refresh() {
+        for (const b of $('grid').children) {
+          const i = +b.dataset.i;
+          if (i === FREE) continue;
+          const item = game.card[i];
+          b.classList.toggle('marked', game.marked.has(i));
+          b.classList.toggle('called', game.called.has(item) && !game.marked.has(i));
+          b.setAttribute('aria-pressed', game.marked.has(i) ? 'true' : 'false');
+        }
+      }
+
+      function showBall() {
+        const ball = $('ball');
+        const t = T[lang];
+        const last = game.n ? game.calls[game.n - 1] : null;
+        ball.className = `ball c${game.n ? (game.n - 1) % 5 : 0}`;
+        $('ball-num').textContent = game.n ? t.callNo(game.n) : '';
+        $('ball-label').textContent = last === null ? '?' : t.items[last];
+        if (game.n && !reduced) {
+          void ball.offsetWidth; // chạy lại animation rơi
+          ball.classList.add('drop');
+        }
+      }
+
+      function callNext() {
+        if (game.won) return;
+        if (game.n >= game.calls.length) { newGame(); return; }
+        game.called.add(game.calls[game.n++]);
+        showBall();
+        refresh();
+        schedule();
+      }
+
+      // Tự gọi khi trang đang hiện và bảng nằm trong màn hình; người xem chạm bóng thì gọi ngay.
+      let visible = true;
+      function schedule() {
+        clearTimeout(timer);
+        if (!game.won && visible && !document.hidden) timer = setTimeout(callNext, game.n ? AUTO_MS : 1200);
+      }
+      new IntersectionObserver((es) => { visible = es[0].isIntersecting; schedule(); }).observe($('grid'));
+      document.addEventListener('visibilitychange', schedule);
+
+      const hasLine = () => LINES.find((l) => l.every((i) => game.marked.has(i)));
+
+      $('grid').addEventListener('click', (e) => {
+        const b = e.target.closest('.cell');
+        if (!b || game.won) return;
+        const i = +b.dataset.i;
+        if (i === FREE || game.marked.has(i)) return;
+        const t = T[lang].says;
+        if (!game.called.has(game.card[i])) {
+          b.classList.remove('nope');
+          void b.offsetWidth;
+          b.classList.add('nope');
+          say(t.nope);
+          return;
+        }
+        game.marked.add(i);
+        refresh();
+        if (hasLine()) {
+          $('bingo').disabled = false;
+          $('bingo').classList.add('pulse');
+          say(t.ready);
+        } else {
+          say(t.good[Math.floor(Math.random() * t.good.length)]);
+        }
+      });
+
+      $('bingo').addEventListener('click', () => {
+        const line = hasLine();
+        if (!line || game.won) return;
+        game.won = true;
+        clearTimeout(timer);
+        $('bingo').disabled = true;
+        $('bingo').classList.remove('pulse');
+        for (const i of line) $('grid').children[i].classList.add('win');
+        say(T[lang].says.win);
+        cheer(true);
+        confetti();
+        setTimeout(() => { cheer(false); newGame(); say(T[lang].says.again); }, 4200);
+      });
+      $('next').addEventListener('click', callNext);
+
+      const FACE_HAPPY = $('bi-face').innerHTML;
+      const FACE_CHEER = '<path d="M43 60 l5 -5 l5 5 M67 60 l5 -5 l5 5" stroke="#3a2e39" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 74 q12 16 24 0 z" fill="#3a2e39"/><path d="M54 80 q6 4 12 0" fill="#ff8fa3"/><circle cx="38" cy="76" r="5" fill="#ff3d8f" opacity=".6"/><circle cx="82" cy="76" r="5" fill="#ff3d8f" opacity=".6"/><path d="M14 64 l-6 -14 M106 64 l6 -14" stroke="#ffc800" stroke-width="5" stroke-linecap="round"/>';
+      function cheer(on) {
+        $('bi-face').innerHTML = on ? FACE_CHEER : FACE_HAPPY;
+        $('bi').classList.toggle('jump', on && !reduced);
+        $('bi').classList.toggle('bob', !on);
+      }
+
+      function confetti() {
+        if (reduced) return;
+        const box = document.createElement('div');
+        box.className = 'confetti';
+        const colors = ['#ff4b4b', '#ffc800', '#58cc02', '#1cb0f6', '#ff6fb1', '#ff9600'];
+        for (let k = 0; k < 90; k++) {
+          const i = document.createElement('i');
+          i.style.left = `${Math.random() * 100}%`;
+          i.style.background = colors[k % colors.length];
+          i.style.animationDelay = `${Math.random() * 0.6}s`;
+          i.style.animationDuration = `${1.4 + Math.random() * 1.2}s`;
+          box.append(i);
+        }
+        document.body.append(box);
+        setTimeout(() => box.remove(), 3200);
+      }
+
+      /** Chữ hiện dần như bóng nói trong app. */
+      let typing = 0;
+      function say(text) {
+        const bubble = $('bubble');
+        clearInterval(typing);
+        if (reduced) { bubble.textContent = text; return; }
+        let n = 0;
+        bubble.textContent = '';
+        typing = setInterval(() => {
+          bubble.textContent = text.slice(0, ++n);
+          if (n >= text.length) clearInterval(typing);
+        }, 28);
+      }
+
+      // ---------- Ngôn ngữ ----------
+      function apply(next) {
+        lang = next;
+        const t = T[lang];
+        document.documentElement.lang = lang;
+        document.title = t.pageTitle;
+        document.querySelector('meta[name="description"]').content = t.description;
+        for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = t[el.dataset.i18n];
+        for (const el of document.querySelectorAll('[data-i18n-html]')) el.innerHTML = t[el.dataset.i18nHtml];
+        for (const el of document.querySelectorAll('[data-i18n-alt]')) el.alt = t[el.dataset.i18nAlt];
+        for (const el of document.querySelectorAll('[data-i18n-label]')) el.setAttribute('aria-label', t[el.dataset.i18nLabel]);
+        for (const el of document.querySelectorAll('[data-lang-block]')) el.hidden = el.dataset.langBlock !== lang;
+        for (const img of document.querySelectorAll('img[data-shot]')) img.src = `/bingo/img/${lang}-${img.dataset.shot}.jpg`;
+        for (const a of document.querySelectorAll('a[data-shot-link]')) a.href = `/bingo/img/${lang}-${a.dataset.shotLink}.jpg`;
+        for (const a of document.querySelectorAll('a[data-legal]')) a.href = `/bingo/${a.dataset.legal}.html?lang=${lang}`;
+        $('pills').replaceChildren(...t.pills.map((x) => Object.assign(document.createElement('li'), { textContent: x })));
+        for (const a of document.querySelectorAll('[data-store]')) {
+          const s = CONFIG.stores[a.dataset.store];
+          const label = a.querySelector('span');
+          const name = a.dataset.store === 'play' ? t.storePlay : t.storeApple;
+          if (s.live && s.url) {
+            a.className = a.dataset.store === 'play' ? 'btn pulse' : 'btn btn--blue pulse';
+            a.href = s.url;
+            a.removeAttribute('aria-disabled');
+            label.textContent = name;
+          } else {
+            a.className = 'btn btn--locked';
+            a.removeAttribute('href');
+            a.setAttribute('aria-disabled', 'true');
+            label.textContent = `${name} · ${t.storeSoon}`;
+          }
+        }
+        $('lang-label').textContent = lang === 'vi' ? 'EN' : 'VI';
+        $('lang').setAttribute('aria-label', t.otherLang);
+        newGame();
+      }
+
+      // Trên iPhone / iPad: nút App Store lên trước.
+      if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+        for (const cta of document.querySelectorAll('.cta')) cta.prepend(cta.querySelector('[data-store="appstore"]'));
+      }
+      if (CONFIG.email) {
+        $('contact').href = `mailto:${CONFIG.email}`;
+        $('contact').hidden = false;
+      }
+      $('lang').addEventListener('click', () => {
+        const next = lang === 'vi' ? 'en' : 'vi';
+        storage.set(next);
+        apply(next);
+      });
+      apply(lang);
+    </script>
+  </body>
 </html>
