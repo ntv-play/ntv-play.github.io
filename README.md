@@ -1,6 +1,6 @@
 # ntv-play.github.io
 
-Trang chủ NTV Play (https://ntv-play.github.io): danh sách các app, mỗi app có một trang chi tiết riêng. Phong cách "Kẹo Hoạt Hình" chung của các game NTV (font Baloo 2, viền mận `#3a2e39`, nút viên kẹo, trời xanh, đồi cỏ).
+Trang chủ NTV Play (https://ntv-play.github.io): danh sách các app, mỗi app có một trang chi tiết riêng. Phong cách theo DESIGN.md "Clay" trong [awesome-design-md](https://github.com/voltagent/awesome-design-md): nền kem `#fffaf0`, tiêu đề Nunito đậm kéo sát, chữ thường Inter, nút đen bo 12px, khối màu hồng / oải hương / đào / bạc hà / vàng đất. Mỗi thẻ app mặc màu trang chi tiết của nó (Bingo sáng, Don't Trust This Level tối).
 
 ## Ai giữ file nào
 
@@ -24,7 +24,10 @@ Repo này nhận file từ nhiều nơi. Chỉ sửa trực tiếp ở đây nh�
      id: 'ten-app',
      href: '/ten-app/',                    // trang chi tiết
      icon: '/img/apps/ten-app.png',
-     color: 'blue',                        // green | blue | orange | pink | yellow
+     color: 'blue',                        // green | blue | orange | pink | yellow: màu nhấn + nền khối ảnh
+     dark: false,                          // true: thẻ nền đen + gradient tím (app có trang chi tiết tông tối)
+     shot: '/ten-app/img/{lang}-home.jpg', // ảnh game bên phải thẻ ({lang} thành en / vi); bỏ trống thì không có
+     shotShape: 'portrait',                // portrait (ảnh dọc điện thoại) | landscape (ảnh ngang)
      name: { en: '...', vi: '...' },
      tagline: { en: '...', vi: '...' },
      text: { en: '...', vi: '...' },
